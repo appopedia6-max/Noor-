@@ -14,6 +14,7 @@ import { SearchModal } from './components/SearchModal';
 import { AppProvider, useApp } from './context/AppContext';
 import { AudioProvider, useAudio } from './context/AudioContext';
 import { BookmarksProvider } from './context/BookmarksContext';
+import { useSEO } from './hooks/useSEO';
 import { AyahPage } from './pages/AyahPage';
 import { BookmarksPage } from './pages/BookmarksPage';
 import { DuaDetailPage, DuasIndexPage, HisnChapterPage } from './pages/DuasPage';
@@ -43,6 +44,8 @@ const AppShell: React.FC = () => {
   const { route, toast } = useApp();
   const { track } = useAudio();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useSEO(route);
 
   const renderPage = () => {
     switch (route.page) {
