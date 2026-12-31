@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Scheherazade New", "Amiri", "Traditional Arabic", serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Amiri", serif;
+
+  --color-noor-canvas: #F8F9F7;
+  --color-noor-surface: #FFFFFF;
+  --color-noor-subtle: #F0F3F0;
+  --color-noor-border: #E0E6E2;
+  --color-noor-ink: #17211D;
+  --color-noor-muted: #52625B;
+  --color-noor-accent: #1D6A5F;
+  --color-noor-accent-hover: #155249;
+  --color-noor-gold: #9A7D43;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #1D6A5F;
+    outline-offset: 2px;
+  }
+
+  .dark *:focus-visible {
+    outline-color: #55A99B;
+  }
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-feature-settings: "liga" 1, "mark" 1, "mkmk" 1;
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 2.38;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-feature-settings: "liga" 1, "dlig" 1, "kern" 1;
+}
+
+.font-wordmark {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-feature-settings: "liga" 1, "dlig" 1, "swsh" 1, "kern" 1;
+  letter-spacing: -0.02em;
+}
+
+.stylish-kicker {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+.ornament-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.ornament-rule::before,
+.ornament-rule::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.34;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.drop-cap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.35rem;
+  font-weight: 600;
+  line-height: 0.85;
+  float: left;
+  padding-right: 0.65rem;
+  padding-top: 0.15rem;
+  color: #1D6A5F;
+}
+
+.dark .drop-cap::first-letter {
+  color: #55A99B;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Smooth subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(82, 98, 91, 0.22);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(82, 98, 91, 0.38);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(154, 169, 162, 0.22);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(154, 169, 162, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

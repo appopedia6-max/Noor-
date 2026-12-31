@@ -1,0 +1,6 @@
+{
+  "name": "Noor",
+  "description": "A serene Islamic digital library for reading the Quran verse-by-verse with audio, Urdu and English Hadith, Islamic History, Masnoon Duas, and Durood Shareef with offline support and bookmarks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

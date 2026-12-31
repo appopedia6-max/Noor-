@@ -1,0 +1,385 @@
+import type { AyahData, SurahContent } from '../types';
+import { getSurahMeta } from './surahs';
+
+function makeSurah(surahId: number, ayahs: AyahData[]): SurahContent {
+  return {
+    meta: getSurahMeta(surahId)!,
+    ayahs,
+    source: 'bundled',
+  };
+}
+
+export const BUNDLED_SURAHS: Record<number, SurahContent> = {
+  1: makeSurah(1, [
+    {
+      number: 1,
+      numberInSurah: 1,
+      arabic: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ',
+      transliteration: 'Bismillaahir Rahmaanir Raheem',
+      english: 'In the name of Allah, the Entirely Merciful, the Especially Merciful.',
+      urdu: 'اللہ کے نام سے جو بڑا مہربان نہایت رحم والا ہے',
+      juz: 1, manzil: 1, page: 1, ruku: 1, hizbQuarter: 1,
+      reflection: {
+        en: 'Every Surah except At-Tawbah opens with the Basmalah, anchoring every act of reading and daily life in Divine mercy.',
+        ur: 'سورہ توبہ کے سوا ہر سورت کا آغاز بسم اللہ سے ہوتا ہے، جو انسان کے ہر عمل کو اللہ کی رحمت سے جوڑ دیتا ہے۔',
+      },
+    },
+    {
+      number: 2,
+      numberInSurah: 2,
+      arabic: 'ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ',
+      transliteration: 'Alhamdu lillaahi Rabbil \'aalameen',
+      english: '[All] praise is [due] to Allah, Lord of the worlds —',
+      urdu: 'سب تعریفیں اللہ ہی کے لیے ہیں جو تمام جہانوں کا پالنے والا ہے',
+      juz: 1, manzil: 1, page: 1, ruku: 1, hizbQuarter: 1,
+    },
+    {
+      number: 3,
+      numberInSurah: 3,
+      arabic: 'ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ',
+      transliteration: 'Ar-Rahmaanir Raheem',
+      english: 'The Entirely Merciful, the Especially Merciful,',
+      urdu: 'بڑا مہربان نہایت رحم فرمانے والا ہے',
+      juz: 1, manzil: 1, page: 1, ruku: 1, hizbQuarter: 1,
+    },
+    {
+      number: 4,
+      numberInSurah: 4,
+      arabic: 'مَـٰلِكِ يَوْمِ ٱلدِّينِ',
+      transliteration: 'Maaliki Yawmid-Deen',
+      english: 'Sovereign of the Day of Recompense.',
+      urdu: 'انصاف کے دن کا مالک ہے',
+      juz: 1, manzil: 1, page: 1, ruku: 1, hizbQuarter: 1,
+    },
+    {
+      number: 5,
+      numberInSurah: 5,
+      arabic: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ',
+      transliteration: 'Iyyaaka na\'budu wa iyyaaka nasta\'een',
+      english: 'It is You we worship and You we ask for help.',
+      urdu: 'ہم تیری ہی عبادت کرتے ہیں اور تجھ ہی سے مدد مانگتے ہیں',
+      juz: 1, manzil: 1, page: 1, ruku: 1, hizbQuarter: 1,
+      reflection: {
+        en: 'The turning point of Al-Fatihah: sincerity in worship comes first, followed by complete reliance on Allah for strength and guidance.',
+        ur: 'یہ آیت سورہ فاتحہ کا مرکز ہے: خالص عبادت اور ہر معاملے میں صرف اللہ سے مدد طلب کرنے کا عہد۔',
+      },
+    },
+    {
+      number: 6,
+      numberInSurah: 6,
+      arabic: 'ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ',
+      transliteration: 'Ihdinas-Siraatal Mustaqeem',
+      english: 'Guide us to the straight path —',
+      urdu: 'ہمیں سیدھے راستے پر چلا',
+      juz: 1, manzil: 1, page: 1, ruku: 1, hizbQuarter: 1,
+    },
+    {
+      number: 7,
+      numberInSurah: 7,
+      arabic: 'صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ',
+      transliteration: 'Siraatal lazeena an\'amta \'alaihim ghayril maghdoobi \'alaihim wa lad-daaalleen',
+      english: 'The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray.',
+      urdu: 'ان لوگوں کا راستہ جن پر تو نے انعام فرمایا، نہ ان کا جن پر غضب ہوا اور نہ گمراہوں کا',
+      juz: 1, manzil: 1, page: 1, ruku: 1, hizbQuarter: 1,
+    },
+  ]),
+  103: makeSurah(103, [
+    {
+      number: 6177,
+      numberInSurah: 1,
+      arabic: 'وَٱلْعَصْرِ',
+      transliteration: 'Wal-\'asr',
+      english: 'By time,',
+      urdu: 'زمانے کی قسم',
+      juz: 30, manzil: 7, page: 601, ruku: 545, hizbQuarter: 240,
+    },
+    {
+      number: 6178,
+      numberInSurah: 2,
+      arabic: 'إِنَّ ٱلْإِنسَـٰنَ لَفِى خُسْرٍ',
+      transliteration: 'Innal insaana lafee khusr',
+      english: 'Indeed, mankind is in loss,',
+      urdu: 'بے شک انسان گھاٹے میں ہے',
+      juz: 30, manzil: 7, page: 601, ruku: 545, hizbQuarter: 240,
+    },
+    {
+      number: 6179,
+      numberInSurah: 3,
+      arabic: 'إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ',
+      transliteration: 'Illal lazeena aamanoo wa \'amilus saalihaati wa tawaasaw bil-haqqi wa tawaasaw bis-sabr',
+      english: 'Except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience.',
+      urdu: 'سوائے ان لوگوں کے جو ایمان لائے اور نیک عمل کرتے رہے اور ایک دوسرے کو حق کی نصیحت کی اور صبر کی تلقین کی',
+      juz: 30, manzil: 7, page: 601, ruku: 545, hizbQuarter: 240,
+    },
+  ]),
+  108: makeSurah(108, [
+    {
+      number: 6205,
+      numberInSurah: 1,
+      arabic: 'إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ',
+      transliteration: 'Innaa a\'tainaakal kawthar',
+      english: 'Indeed, We have granted you, [O Muhammad], al-Kawthar.',
+      urdu: 'بے شک ہم نے آپ کو کوثر (بہت زیادہ بھلائی) عطا فرمائی',
+      juz: 30, manzil: 7, page: 602, ruku: 550, hizbQuarter: 240,
+    },
+    {
+      number: 6206,
+      numberInSurah: 2,
+      arabic: 'فَصَلِّ لِرَبِّكَ وَٱنْحَرْ',
+      transliteration: 'Fasalli li Rabbika wanhar',
+      english: 'So pray to your Lord and sacrifice [to Him alone].',
+      urdu: 'پس اپنے رب کے لیے نماز پڑھیے اور قربانی کیجیے',
+      juz: 30, manzil: 7, page: 602, ruku: 550, hizbQuarter: 240,
+    },
+    {
+      number: 6207,
+      numberInSurah: 3,
+      arabic: 'إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ',
+      transliteration: 'Inna shaani\'aka huwal abtar',
+      english: 'Indeed, your enemy is the one cut off.',
+      urdu: 'بے شک آپ کا دشمن ہی بے نام و نشان ہے',
+      juz: 30, manzil: 7, page: 602, ruku: 550, hizbQuarter: 240,
+    },
+  ]),
+  112: makeSurah(112, [
+    {
+      number: 6222,
+      numberInSurah: 1,
+      arabic: 'قُلْ هُوَ ٱللَّهُ أَحَدٌ',
+      transliteration: 'Qul Huwal laahu Ahad',
+      english: 'Say, "He is Allah, [who is] One,',
+      urdu: 'کہہ دیجیے کہ وہ اللہ ایک ہے',
+      juz: 30, manzil: 7, page: 604, ruku: 554, hizbQuarter: 240,
+      reflection: {
+        en: 'The Prophet ﷺ described Surah Al-Ikhlas as equal to one-third of the Quran because it summarizes pure monotheism (Tawheed).',
+        ur: 'نبی کریم ﷺ نے سورہ اخلاص کو ایک تہائی قرآن کے برابر قرار دیا کیونکہ اس میں خالص توحید بیان ہوئی ہے۔',
+      },
+    },
+    {
+      number: 6223,
+      numberInSurah: 2,
+      arabic: 'ٱللَّهُ ٱلصَّمَدُ',
+      transliteration: 'Allaahus-Samad',
+      english: 'Allah, the Eternal Refuge.',
+      urdu: 'اللہ بے نیاز ہے (سب اس کے محتاج ہیں)',
+      juz: 30, manzil: 7, page: 604, ruku: 554, hizbQuarter: 240,
+    },
+    {
+      number: 6224,
+      numberInSurah: 3,
+      arabic: 'لَمْ يَلِدْ وَلَمْ يُولَدْ',
+      transliteration: 'Lam yalid wa lam yoolad',
+      english: 'He neither begets nor is born,',
+      urdu: 'نہ اس نے کسی کو جنا اور نہ وہ جنا گیا',
+      juz: 30, manzil: 7, page: 604, ruku: 554, hizbQuarter: 240,
+    },
+    {
+      number: 6225,
+      numberInSurah: 4,
+      arabic: 'وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ',
+      transliteration: 'Wa lam yakul lahoo kufuwan ahad',
+      english: 'Nor is there to Him any equivalent."',
+      urdu: 'اور کوئی اس کے برابر نہیں ہے',
+      juz: 30, manzil: 7, page: 604, ruku: 554, hizbQuarter: 240,
+    },
+  ]),
+  113: makeSurah(113, [
+    {
+      number: 6226,
+      numberInSurah: 1,
+      arabic: 'قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ',
+      transliteration: 'Qul a\'oozu bi Rabbil-falaq',
+      english: 'Say, "I seek refuge in the Lord of daybreak',
+      urdu: 'کہہ دیجیے میں صبح کے رب کی پناہ مانگتا ہوں',
+      juz: 30, manzil: 7, page: 604, ruku: 555, hizbQuarter: 240,
+    },
+    {
+      number: 6227,
+      numberInSurah: 2,
+      arabic: 'مِن شَرِّ مَا خَلَقَ',
+      transliteration: 'Min sharri maa khalaq',
+      english: 'From the evil of that which He created',
+      urdu: 'ہر اس چیز کے شر سے جو اس نے پیدا کی',
+      juz: 30, manzil: 7, page: 604, ruku: 555, hizbQuarter: 240,
+    },
+    {
+      number: 6228,
+      numberInSurah: 3,
+      arabic: 'وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ',
+      transliteration: 'Wa min sharri ghaasiqin izaa waqab',
+      english: 'And from the evil of darkness when it settles',
+      urdu: 'اور اندھیری رات کے شر سے جب وہ چھا جائے',
+      juz: 30, manzil: 7, page: 604, ruku: 555, hizbQuarter: 240,
+    },
+    {
+      number: 6229,
+      numberInSurah: 4,
+      arabic: 'وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ',
+      transliteration: 'Wa min sharrin-naffaathaati fil \'uqad',
+      english: 'And from the evil of the blowers in knots',
+      urdu: 'اور گرہوں میں پھونکنے والیوں کے شر سے',
+      juz: 30, manzil: 7, page: 604, ruku: 555, hizbQuarter: 240,
+    },
+    {
+      number: 6230,
+      numberInSurah: 5,
+      arabic: 'وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ',
+      transliteration: 'Wa min sharri haasidin izaa hasad',
+      english: 'And from the evil of an envier when he envies."',
+      urdu: 'اور حسد کرنے والے کے شر سے جب وہ حسد کرے',
+      juz: 30, manzil: 7, page: 604, ruku: 555, hizbQuarter: 240,
+    },
+  ]),
+  114: makeSurah(114, [
+    {
+      number: 6231,
+      numberInSurah: 1,
+      arabic: 'قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ',
+      transliteration: 'Qul a\'oozu bi Rabbin-naas',
+      english: 'Say, "I seek refuge in the Lord of mankind,',
+      urdu: 'کہہ دیجیے میں لوگوں کے رب کی پناہ مانگتا ہوں',
+      juz: 30, manzil: 7, page: 604, ruku: 556, hizbQuarter: 240,
+    },
+    {
+      number: 6232,
+      numberInSurah: 2,
+      arabic: 'مَلِكِ ٱلنَّاسِ',
+      transliteration: 'Malikin-naas',
+      english: 'The Sovereign of mankind,',
+      urdu: 'لوگوں کے بادشاہ کی',
+      juz: 30, manzil: 7, page: 604, ruku: 556, hizbQuarter: 240,
+    },
+    {
+      number: 6233,
+      numberInSurah: 3,
+      arabic: 'إِلَـٰهِ ٱلنَّاسِ',
+      transliteration: 'Ilaahin-naas',
+      english: 'The God of mankind,',
+      urdu: 'لوگوں کے معبود کی',
+      juz: 30, manzil: 7, page: 604, ruku: 556, hizbQuarter: 240,
+    },
+    {
+      number: 6234,
+      numberInSurah: 4,
+      arabic: 'مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ',
+      transliteration: 'Min sharril waswaasil khannaas',
+      english: 'From the evil of the retreating whisperer —',
+      urdu: 'وسوسہ ڈالنے والے پیچھے ہٹ جانے والے کے شر سے',
+      juz: 30, manzil: 7, page: 604, ruku: 556, hizbQuarter: 240,
+    },
+    {
+      number: 6235,
+      numberInSurah: 5,
+      arabic: 'ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ',
+      transliteration: 'Allazee yuwaswisu fee sudoorin-naas',
+      english: 'Who whispers [evil] into the breasts of mankind —',
+      urdu: 'جو لوگوں کے دلوں میں وسوسے ڈالتا ہے',
+      juz: 30, manzil: 7, page: 604, ruku: 556, hizbQuarter: 240,
+    },
+    {
+      number: 6236,
+      numberInSurah: 6,
+      arabic: 'مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ',
+      transliteration: 'Minal jinnati wan-naas',
+      english: 'From among the jinn and mankind."',
+      urdu: 'جنوں میں سے ہو یا انسانوں میں سے',
+      juz: 30, manzil: 7, page: 604, ruku: 556, hizbQuarter: 240,
+    },
+  ]),
+};
+
+export interface FeaturedAyah extends AyahData {
+  surahId: number;
+  surahName: string;
+  label: string;
+}
+
+export const FEATURED_AYAHS: FeaturedAyah[] = [
+  {
+    surahId: 2,
+    surahName: 'Al-Baqarah',
+    label: 'Ayat al-Kursi',
+    number: 262,
+    numberInSurah: 255,
+    arabic: 'ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ',
+    transliteration: 'Allaahu laa ilaaha illaa Huwal Hayyul Qayyoom; laa ta\'khuzuhu sinatun wa laa nawm; lahoo maa fis-samaawaati wa maa fil-ard',
+    english: 'Allah — there is no deity except Him, the Ever-Living, the Sustainer of [all] existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth.',
+    urdu: 'اللہ وہ ہے جس کے سوا کوئی معبود نہیں، زندہ، سب کا تھامنے والا۔ اسے نہ اونگھ آتی ہے نہ نیند۔ اسی کا ہے جو کچھ آسمانوں اور زمین میں ہے۔',
+    juz: 3, manzil: 1, page: 42, ruku: 35, hizbQuarter: 17,
+    reflection: {
+      en: 'Known as the greatest verse in the Quran, Ayat al-Kursi is recited after every obligatory prayer and before sleep for steadfast protection and remembrance.',
+      ur: 'آیت الکرسی قرآن مجید کی سب سے عظیم آیت ہے۔ ہر فرض نماز کے بعد اور سونے سے پہلے اس کی تلاوت حفاظت اور سکون کا باعث ہے۔',
+    },
+  },
+  {
+    surahId: 24,
+    surahName: 'An-Nur',
+    label: 'Verse of Light',
+    number: 2826,
+    numberInSurah: 35,
+    arabic: 'ٱللَّهُ نُورُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۚ مَثَلُ نُورِهِۦ كَمِشْكَوٰةٍۢ فِيهَا مِصْبَاحٌ',
+    transliteration: 'Allaahu noorus samaawaati wal-ard; mathalu noorihee kamishkaatin feehaa misbaah',
+    english: 'Allah is the Light of the heavens and the earth. The example of His light is like a niche within which is a lamp.',
+    urdu: 'اللہ آسمانوں اور زمین کا نور ہے، اس کے نور کی مثال ایسی ہے جیسے ایک طاق میں چراغ رکھا ہو۔',
+    juz: 18, manzil: 4, page: 354, ruku: 304, hizbQuarter: 142,
+    reflection: {
+      en: 'The inspiration behind the name Noor — depicting Divine guidance as a serene, enduring light placed gently within a guarded glass lamp.',
+      ur: 'اسی آیت سے ہماری ویب سائٹ کا نام "نور" منسوب ہے، جہاں ہدایت کو ایک پرسکون اور روشن چراغ سے تشبیہ دی گئی ہے۔',
+    },
+  },
+  {
+    surahId: 94,
+    surahName: 'Ash-Sharh',
+    label: 'Ease with Hardship',
+    number: 6096,
+    numberInSurah: 6,
+    arabic: 'إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا',
+    transliteration: 'Inna ma\'al \'usri yusraa',
+    english: 'Indeed, with hardship [will be] ease.',
+    urdu: 'بے شک ہر مشکل کے ساتھ آسانی ہے',
+    juz: 30, manzil: 7, page: 596, ruku: 536, hizbQuarter: 239,
+    reflection: {
+      en: 'Repeated twice in Surah Ash-Sharh, classical scholars noted that one hardship can never overcome two eases promised by Allah.',
+      ur: 'اس آیت کو دو مرتبہ دہرایا گیا ہے تاکہ دل کو کامل اطمینان ہو کہ ایک مشکل پر دو آسانیاں غالب آتی ہیں۔',
+    },
+  },
+  {
+    surahId: 13,
+    surahName: 'Ar-Rad',
+    label: 'Peace of Hearts',
+    number: 1735,
+    numberInSurah: 28,
+    arabic: 'أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ',
+    transliteration: 'Alaa bi-zikril laahi tatma\'innul quloob',
+    english: 'Unquestionably, by the remembrance of Allah hearts are assured.',
+    urdu: 'خبردار! اللہ کے ذکر ہی سے دلوں کو اطمینان نصیب ہوتا ہے',
+    juz: 13, manzil: 3, page: 252, ruku: 208, hizbQuarter: 101,
+    reflection: {
+      en: 'A timeless remedy for restless thoughts: true stillness arrives when the heart turns toward remembrance of its Creator.',
+      ur: 'بے چین دل کے لیے سب سے بڑی دوا: حقیقی سکون اللہ کے ذکر اور اس کی یاد سے حاصل ہوتا ہے۔',
+    },
+  },
+  {
+    surahId: 2,
+    surahName: 'Al-Baqarah',
+    label: 'Soul & Burden',
+    number: 293,
+    numberInSurah: 286,
+    arabic: 'لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا',
+    transliteration: 'Laa yukalliful laahu nafsan illaa wus\'ahaa',
+    english: 'Allah does not charge a soul except [with that within] its capacity.',
+    urdu: 'اللہ کسی جان پر اس کی طاقت سے زیادہ بوجھ نہیں ڈالتا',
+    juz: 3, manzil: 1, page: 49, ruku: 41, hizbQuarter: 20,
+  },
+];
+
+export function findBundledAyah(surahId: number, ayahNumber: number): AyahData | undefined {
+  const bundled = BUNDLED_SURAHS[surahId];
+  if (bundled) {
+    return bundled.ayahs.find((a) => a.numberInSurah === ayahNumber);
+  }
+  const featured = FEATURED_AYAHS.find(
+    (a) => a.surahId === surahId && a.numberInSurah === ayahNumber
+  );
+  return featured;
+}
