@@ -10,6 +10,7 @@ import {
   Heart,
   Layers,
   Moon,
+  Palette,
   Search,
   ShieldCheck,
   Sparkles,
@@ -103,6 +104,13 @@ const SECTIONS: {
     subtitle: 'Eid al-Fitr, Eid al-Adha, Jumu\'ah & sacred nights — meaning & history',
     route: { page: 'eids' },
     icon: CalendarHeart,
+  },
+  {
+    title: '3D Art Studio',
+    arabic: 'استوديو الفن الإسلامي',
+    subtitle: '56 controls · Facebook, YouTube & WhatsApp 3D Islamic calligraphy & stamps',
+    route: { page: 'studio' },
+    icon: Palette,
   },
 ];
 

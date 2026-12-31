@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bookmark, BookOpen, CalendarHeart, GraduationCap, Heart, Layers, Moon, ShieldCheck, Sparkles, Sun, Users, WifiOff, X } from 'lucide-react';
+import { Bookmark, BookOpen, CalendarHeart, GraduationCap, Heart, Layers, Moon, Palette, ShieldCheck, Sparkles, Sun, Users, WifiOff, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useBookmarks } from '../context/BookmarksContext';
 import { PWAInstallButton } from './PWAInstallButton';
@@ -127,6 +127,18 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
               Eids &amp; Blessed Days
             </span>
             <span className="text-xs text-[#52625B] dark:text-[#9AA9A2]">Origins &amp; Sunnah</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => go(() => navigate({ page: 'studio' }))}
+            className="flex min-h-[52px] w-full items-center justify-between text-left text-sm font-medium text-[#17211D] dark:text-[#EAF0EC]"
+          >
+            <span className="flex items-center gap-3">
+              <Palette className="h-4.5 w-4.5 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.8} />
+              3D Islamic Art Studio
+            </span>
+            <span className="text-xs text-[#52625B] dark:text-[#9AA9A2]">56 Edit Options</span>
           </button>
 
           <button

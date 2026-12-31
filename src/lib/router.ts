@@ -147,6 +147,10 @@ export function parseRoute(pathname: string): Route {
     return { page: 'eids' };
   }
 
+  if (parts[0] === 'studio' || parts[0] === 'art' || parts[0] === 'maker' || parts[0] === 'poster') {
+    return { page: 'studio' };
+  }
+
   if (parts[0] === 'bookmarks') return { page: 'bookmarks' };
   if (parts[0] === 'offline') return { page: 'offline' };
 
@@ -223,6 +227,8 @@ export function routeToPath(route: Route): string {
       return '/eids';
     case 'eid-detail':
       return `/eids/${encodeURIComponent(route.slug)}`;
+    case 'studio':
+      return '/studio';
     case 'bookmarks':
       return '/bookmarks';
     case 'offline':

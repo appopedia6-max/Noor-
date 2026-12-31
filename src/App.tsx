@@ -37,6 +37,7 @@ import { NamazRecitationsPage } from './pages/NamazRecitationsPage';
 import { OfflineLibraryPage } from './pages/OfflineLibraryPage';
 import { ProphetDetailPage } from './pages/ProphetDetailPage';
 import { QuranIndexPage } from './pages/QuranIndexPage';
+import { StudioPage } from './pages/StudioPage';
 import { SurahPage } from './pages/SurahPage';
 import { TafseerPage } from './pages/TafseerPage';
 
@@ -125,6 +126,8 @@ const AppShell: React.FC = () => {
         return <EidsIndexPage />;
       case 'eid-detail':
         return <EidDetailPage slug={route.slug} />;
+      case 'studio':
+        return <StudioPage />;
       case 'bookmarks':
         return <BookmarksPage />;
       case 'offline':

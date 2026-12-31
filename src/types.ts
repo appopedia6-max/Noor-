@@ -35,6 +35,7 @@ export type Route =
   | { page: 'name-detail'; slug: string }
   | { page: 'eids' }
   | { page: 'eid-detail'; slug: string }
+  | { page: 'studio' }
   | { page: 'bookmarks' }
   | { page: 'offline' };
 

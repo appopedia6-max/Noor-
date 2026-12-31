@@ -260,6 +260,12 @@ function getPageMeta(route: Route): PageMeta {
         description: e ? e.meaningEn : 'Learn significance, history, Sunnah practices, and duas for blessed Islamic occasions on Noor.',
       };
     }
+    case 'studio':
+      return {
+        title: '3D Islamic Art Studio — Create HD Posters & Stamps | Noor',
+        description:
+          'Design 3D Islamic calligraphy posts for Facebook, YouTube, Instagram & WhatsApp with 56 editing controls, curated Islamic backgrounds, fonts, stamps & safety shield.',
+      };
     case 'bookmarks':
       return {
         title: 'My Bookmarks & Saved Notes | Noor',
