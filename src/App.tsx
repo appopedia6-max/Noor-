@@ -11,6 +11,7 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { MobileDrawer } from './components/MobileDrawer';
 import { OfflineBanner } from './components/OfflineBanner';
 import { SearchModal } from './components/SearchModal';
+import { SplashAnimation } from './components/SplashAnimation';
 import { AppProvider, useApp } from './context/AppContext';
 import { AudioProvider, useAudio } from './context/AudioContext';
 import { BookmarksProvider } from './context/BookmarksContext';
@@ -37,9 +38,9 @@ import { NamazRecitationsPage } from './pages/NamazRecitationsPage';
 import { OfflineLibraryPage } from './pages/OfflineLibraryPage';
 import { ProphetDetailPage } from './pages/ProphetDetailPage';
 import { QuranIndexPage } from './pages/QuranIndexPage';
-import { StudioPage } from './pages/StudioPage';
 import { SurahPage } from './pages/SurahPage';
 import { TafseerPage } from './pages/TafseerPage';
+import { TasbeehPage } from './pages/TasbeehPage';
 
 const AppShell: React.FC = () => {
   const { route, toast } = useApp();
@@ -87,7 +88,7 @@ const AppShell: React.FC = () => {
       case 'history-detail':
         return <HistoryDetailPage slug={route.slug} />;
       case 'prophet-detail':
-        return <ProphetDetailPage slug={route.slug} />;
+        return <ProphetDetailPage slug={route.slug} chapter={route.chapter} />;
       case 'history-key':
         return <HistoryKeyPage keySlug={route.keySlug} />;
       case 'history-search':
@@ -126,8 +127,8 @@ const AppShell: React.FC = () => {
         return <EidsIndexPage />;
       case 'eid-detail':
         return <EidDetailPage slug={route.slug} />;
-      case 'studio':
-        return <StudioPage />;
+      case 'tasbeeh':
+        return <TasbeehPage />;
       case 'bookmarks':
         return <BookmarksPage />;
       case 'offline':
@@ -136,7 +137,8 @@ const AppShell: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8F9F7] text-[#17211D] dark:bg-[#0F1513] dark:text-[#EAF0EC]">
+    <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-[#F8F9F7] text-[#17211D] dark:bg-[#0F1513] dark:text-[#EAF0EC]">
+      <SplashAnimation />
       <Header onOpenMobileMenu={() => setMobileMenuOpen(true)} />
       <OfflineBanner />
 

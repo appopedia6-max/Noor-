@@ -15,7 +15,7 @@ export type Route =
   | { page: 'hadith-detail'; id: string; lang?: ViewLang }
   | { page: 'history' }
   | { page: 'history-detail'; slug: string }
-  | { page: 'prophet-detail'; slug: string }
+  | { page: 'prophet-detail'; slug: string; chapter?: number }
   | { page: 'history-key'; keySlug: string }
   | { page: 'history-search'; query: string }
   | { page: 'duas' }
@@ -35,7 +35,7 @@ export type Route =
   | { page: 'name-detail'; slug: string }
   | { page: 'eids' }
   | { page: 'eid-detail'; slug: string }
-  | { page: 'studio' }
+  | { page: 'tasbeeh' }
   | { page: 'bookmarks' }
   | { page: 'offline' };
 

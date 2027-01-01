@@ -244,12 +244,12 @@ export const KalmaDetailPage: React.FC<KalmaDetailPageProps> = ({ id }) => {
       </article>
 
       {/* Prev / Next Navigation */}
-      <nav aria-label="Kalma navigation" className="mt-8 flex items-center justify-between gap-4 border-t border-[#E0E6E2] pt-6 dark:border-[#273430]">
+      <nav aria-label="Kalma navigation" className="mt-8 flex items-center justify-between gap-2 border-t border-[#E0E6E2] pt-6 sm:gap-4 dark:border-[#273430]">
         {prevKalma ? (
           <button
             type="button"
             onClick={() => navigate({ page: 'kalma-detail', id: prevKalma.id })}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-4 text-left text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC] dark:hover:bg-[#1D2724]"
+            className="inline-flex min-h-[44px] min-w-0 max-w-[42%] items-center gap-1.5 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3 text-left text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer sm:gap-2 sm:px-4 dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC] dark:hover:bg-[#1D2724]"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" />
             <span className="truncate">Kalma {prevKalma.id}</span>
@@ -261,16 +261,16 @@ export const KalmaDetailPage: React.FC<KalmaDetailPageProps> = ({ id }) => {
         <button
           type="button"
           onClick={() => navigate({ page: 'kalmas' })}
-          className="text-xs font-medium text-[#52625B] hover:text-[#1D6A5F] cursor-pointer dark:text-[#9AA9A2] dark:hover:text-[#55A99B]"
+          className="shrink-0 whitespace-nowrap text-xs font-medium text-[#52625B] hover:text-[#1D6A5F] cursor-pointer dark:text-[#9AA9A2] dark:hover:text-[#55A99B]"
         >
-          All 6 Kalmas
+          All 6
         </button>
 
         {nextKalma ? (
           <button
             type="button"
             onClick={() => navigate({ page: 'kalma-detail', id: nextKalma.id })}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-4 text-right text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC] dark:hover:bg-[#1D2724]"
+            className="inline-flex min-h-[44px] min-w-0 max-w-[42%] items-center gap-1.5 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3 text-right text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer sm:gap-2 sm:px-4 dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC] dark:hover:bg-[#1D2724]"
           >
             <span className="truncate">Kalma {nextKalma.id}</span>
             <ArrowRight className="h-4 w-4 shrink-0" />

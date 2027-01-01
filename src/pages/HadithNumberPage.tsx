@@ -475,7 +475,7 @@ export const HadithNumberPage: React.FC<HadithNumberPageProps> = ({
       )}
 
       {/* Prev / Next Hadith Navigation */}
-      <div className="mt-8 flex items-center justify-between gap-4">
+      <div className="mt-8 flex items-center justify-between gap-2 sm:gap-4">
         {number > 1 ? (
           <button
             type="button"
@@ -487,10 +487,10 @@ export const HadithNumberPage: React.FC<HadithNumberPageProps> = ({
                 lang: activeLang === 'all' ? undefined : activeLang,
               })
             }
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-4 text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] tabular-nums cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC]"
+            className="inline-flex min-h-[44px] min-w-0 max-w-[48%] items-center gap-1.5 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3 text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] tabular-nums cursor-pointer sm:gap-2 sm:px-4 dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC]"
           >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Previous Hadith (#{number - 1})</span>
+            <ArrowLeft className="h-4 w-4 shrink-0" />
+            <span className="truncate">Hadith #{number - 1}</span>
           </button>
         ) : (
           <span />
@@ -507,10 +507,10 @@ export const HadithNumberPage: React.FC<HadithNumberPageProps> = ({
                 lang: activeLang === 'all' ? undefined : activeLang,
               })
             }
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#1D6A5F] px-4 text-xs font-medium text-white hover:bg-[#155249] tabular-nums cursor-pointer dark:bg-[#2A7F72]"
+            className="inline-flex min-h-[44px] min-w-0 max-w-[48%] items-center gap-1.5 rounded-lg bg-[#1D6A5F] px-3 text-xs font-medium text-white hover:bg-[#155249] tabular-nums cursor-pointer sm:gap-2 sm:px-4 dark:bg-[#2A7F72]"
           >
-            <span>Next Hadith (#{number + 1})</span>
-            <ArrowRight className="h-4 w-4" />
+            <span className="truncate">Hadith #{number + 1}</span>
+            <ArrowRight className="h-4 w-4 shrink-0" />
           </button>
         ) : (
           <span />

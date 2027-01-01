@@ -114,8 +114,8 @@ export const Footer: React.FC = () => {
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate({ page: 'studio' })} className="hover:text-[#1D6A5F] dark:hover:text-[#55A99B] cursor-pointer">
-                    3D Islamic Art Studio
+                  <button type="button" onClick={() => navigate({ page: 'tasbeeh' })} className="hover:text-[#1D6A5F] dark:hover:text-[#55A99B] cursor-pointer">
+                    Digital Tasbeeh Counter
                   </button>
                 </li>
               </ul>

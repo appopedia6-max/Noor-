@@ -2,9 +2,12 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import { ImageWithFallback } from '../components/ImageWithFallback';
 import { useApp } from '../context/AppContext';
+import { EXTRA_PROPHETS_DATA } from '../data/extraProphetsData';
 import { HISTORY_DATA, HISTORY_ERAS } from '../data/historyData';
 import { HISTORY_KEYS } from '../data/historyKeys';
 import { PROPHETS_DATA } from '../data/prophetsData';
+
+const ALL_PROPHETS = [...PROPHETS_DATA, ...EXTRA_PROPHETS_DATA];
 
 export const HistoryIndexPage: React.FC = () => {
   const { navigate } = useApp();
@@ -48,7 +51,7 @@ export const HistoryIndexPage: React.FC = () => {
                 value={searchKeyInput}
                 onChange={(e) => setSearchKeyInput(e.target.value)}
                 placeholder="Open any key topic page..."
-                className="h-10 w-56 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] pr-3 pl-9 text-xs text-[#17211D] placeholder:text-[#788780] focus:border-[#1D6A5F] focus:outline-none dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC]"
+                className="h-10 w-52 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] pr-3 pl-9 text-base text-[#17211D] placeholder:text-[#788780] focus:border-[#1D6A5F] focus:outline-none sm:w-56 sm:text-xs dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC]"
               />
             </div>
             <button
@@ -86,19 +89,19 @@ export const HistoryIndexPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Complete 25 Prophets Index (Adam AS to Muhammad ﷺ) */}
+      {/* Complete 35 Prophets & Honored Figures Index (210 Chapter Pages) */}
       <section className="border-b border-[#E0E6E2] py-12 dark:border-[#273430]">
         <div className="mb-7">
           <h2 className="font-display text-3xl font-semibold tracking-tight text-[#17211D] dark:text-[#EAF0EC]">
-            The 25 Prophets: Adam (AS) to Muhammad (ﷺ)
+            35 Prophets &amp; Honored Figures (210 Pages)
           </h2>
           <p className="mt-1 text-sm text-[#52625B] dark:text-[#9AA9A2]">
-            Chronological history of every Prophet mentioned in the Noble Quran — each with its own dedicated page.
+            All 25 Prophets named in the Quran plus 10 honored figures from authentic Tafseer &amp; history — each with 6 dedicated chapter pages. (Islamic tradition teaches ~124,000 Prophets were sent across all nations.)
           </p>
         </div>
 
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {PROPHETS_DATA.map((p) => (
+          {ALL_PROPHETS.map((p) => (
             <button
               key={p.slug}
               type="button"

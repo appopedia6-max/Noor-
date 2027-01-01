@@ -6,6 +6,7 @@ import { KALMAS_DATA } from '../data/kalmasData';
 import { LEARN_LESSONS } from '../data/learnQuranData';
 import { ALL_MUSLIM_NAMES } from '../data/muslimNamesData';
 import { PRAYERS_DATA } from '../data/namazData';
+import { EXTRA_PROPHETS_DATA } from '../data/extraProphetsData';
 import { getProphetBySlug } from '../data/prophetsData';
 import { getSurahMeta } from '../data/surahs';
 import { getHadithBook } from '../lib/hadithService';
@@ -112,9 +113,9 @@ function getPageMeta(route: Route): PageMeta {
       };
     case 'history':
       return {
-        title: 'Islamic History & 25 Prophets Stories | Noor',
+        title: 'Islamic History & 35 Prophets & Honored Figures | Noor',
         description:
-          'Read stories of all 25 Prophets from Hazrat Adam (AS) to Hazrat Muhammad ﷺ alongside key milestones of Islamic civilization and heritage.',
+          'Read multi-page life stories of the 25 Quranic Prophets and 10 honored figures from authentic Tafseer alongside key milestones of Islamic civilization.',
       };
     case 'history-detail': {
       const topic = HISTORY_DATA.find((t) => t.slug === route.slug);
@@ -126,9 +127,12 @@ function getPageMeta(route: Route): PageMeta {
       };
     }
     case 'prophet-detail': {
-      const prophet = getProphetBySlug(route.slug);
+      const prophet =
+        getProphetBySlug(route.slug) ||
+        EXTRA_PROPHETS_DATA.find((p) => p.slug === route.slug);
+      const chapterSuffix = route.chapter && route.chapter > 1 ? ` (Page ${route.chapter}/6)` : '';
       return {
-        title: prophet ? `${prophet.nameEn} Story & Lessons | Noor` : 'Prophet Story | Noor',
+        title: prophet ? `${prophet.nameEn}${chapterSuffix} — Story & Lessons | Noor` : 'Prophet Story | Noor',
         description: prophet
           ? prophet.summaryEn
           : 'Read authentic stories and Quranic lessons from the lives of the Prophets (AS) on Noor.',
@@ -162,9 +166,9 @@ function getPageMeta(route: Route): PageMeta {
       };
     case 'durood':
       return {
-        title: 'Durood & Salawat — 10 Authentic Blessings | Noor',
+        title: 'Durood & Salawat — 24 Authentic & Classical Blessings | Noor',
         description:
-          'Read Durood Ibrahim and 9 more authentic Salawat upon Prophet Muhammad ﷺ with Arabic, Urdu, English, virtues, and built-in counter.',
+          'Read Durood Ibrahim, Durood Taj, Durood Tunajjina, and 21 more authentic and classical Salawat upon Prophet Muhammad ﷺ with Arabic, Urdu, English & counter.',
       };
     case 'durood-detail': {
       const d = DUROOD_DATA.find((item) => item.id === route.id);
@@ -260,11 +264,11 @@ function getPageMeta(route: Route): PageMeta {
         description: e ? e.meaningEn : 'Learn significance, history, Sunnah practices, and duas for blessed Islamic occasions on Noor.',
       };
     }
-    case 'studio':
+    case 'tasbeeh':
       return {
-        title: '3D Islamic Art Studio — Create HD Posters & Stamps | Noor',
+        title: 'Digital Tasbeeh Counter — Zikr & Daily Totals | Noor',
         description:
-          'Design 3D Islamic calligraphy posts for Facebook, YouTube, Instagram & WhatsApp with 56 editing controls, curated Islamic backgrounds, fonts, stamps & safety shield.',
+          'Count SubhanAllah, Alhamdulillah, Allahu Akbar, Astaghfirullah & Durood Shareef with circular progress ring, vibration, undo & saved daily totals.',
       };
     case 'bookmarks':
       return {

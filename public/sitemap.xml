@@ -7,7 +7,7 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://noor-phi-virid.vercel.app/studio</loc>
+    <loc>https://noor-phi-virid.vercel.app/tasbeeh</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -1189,6 +1189,66 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://noor-phi-virid.vercel.app/history/prophet/sheeth</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/history/prophet/khidr</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/history/prophet/yusha</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/history/prophet/uzayr</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/history/prophet/luqman</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/history/prophet/dhul-qarnayn</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/history/prophet/shamwil</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/history/prophet/hizqeel</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/history/prophet/daniyal</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/history/prophet/irmiya</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://noor-phi-virid.vercel.app/durood/durood-ibrahim</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
@@ -1219,7 +1279,43 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://noor-phi-virid.vercel.app/durood/durood-e-taj</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/durood/durood-tunajjina</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/durood/durood-nariya</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/durood/durood-shifa</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/durood/durood-umme-muhammad</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://noor-phi-virid.vercel.app/durood/salawat-entering-mosque</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/durood/salawat-leaving-mosque</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1237,13 +1333,61 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://noor-phi-virid.vercel.app/durood/salawat-leaving-mosque</loc>
+    <loc>https://noor-phi-virid.vercel.app/durood/salawat-duaa-opening</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://noor-phi-virid.vercel.app/durood/salawat-duaa-opening</loc>
+    <loc>https://noor-phi-virid.vercel.app/durood/salawat-ruwayfi</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/durood/durood-e-muqaddas</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/durood/durood-e-hazara</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/durood/durood-e-lakh</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/durood/durood-e-akbar</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/durood/salawat-ibn-masud</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/durood/salawat-imam-shafii</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/durood/durood-e-ghausia-style</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://noor-phi-virid.vercel.app/durood/salawat-sleep</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, Pause, Play, Square, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookmarkCheck, BookOpen, Flag, Pause, Play, Square, Volume2 } from 'lucide-react';
 import { BookmarkButton } from '../components/BookmarkButton';
 import { useApp } from '../context/AppContext';
 import { useAudio } from '../context/AudioContext';
+import { BUNDLED_SURAHS } from '../data/bundledQuran';
 import {
   ARABIC_ALPHABET,
   HARAKAAT_EXAMPLES,
@@ -10,7 +11,6 @@ import {
   SHADDAH_MADD_GROUPS,
   TAJWEED_RULES,
   TANWEEN_SUKOON_GROUPS,
-  WAQF_MARKS,
   type ArabicLetter,
   type SoundExample,
 } from '../data/learnQuranData';
@@ -40,7 +40,7 @@ export const LearnQuranIndexPage: React.FC = () => {
         </p>
       </header>
 
-      {/* Highlighted Surah Structure Shortcut */}
+      {/* Highlighted Full Surah Reader Shortcut */}
       <section className="mt-8">
         <button
           type="button"
@@ -53,13 +53,13 @@ export const LearnQuranIndexPage: React.FC = () => {
             </span>
             <div className="min-w-0">
               <p className="text-xs font-medium text-[#1D6A5F] dark:text-[#7AC6B9]">
-                Quick Reading Guide · With Qari Audio
+                Read Complete Surahs · Audio &amp; Reading Mark (نشان)
               </p>
               <h2 className="mt-0.5 font-display text-2xl font-semibold text-[#17211D] sm:text-3xl dark:text-[#EAF0EC]">
-                Proper Structure to Read Any Surah
+                Read Full Surahs &amp; Mark Your Spot
               </h2>
               <p dir="rtl" className="mt-0.5 font-urdu text-base text-[#35463E] sm:text-lg dark:text-[#C5D2CC]">
-                سورت شروع کرنے، وقف (رموزِ اوقاف) اور صحیح ترتیب سے پڑھنے کا طریقہ
+                مکمل سورتیں پڑھیں، آڈیو سنیں اور جہاں روکیں وہاں نشان لگائیں
               </p>
             </div>
           </div>
@@ -177,7 +177,7 @@ interface LearnLessonPageProps {
 }
 
 export const LearnLessonPage: React.FC<LearnLessonPageProps> = ({ slug }) => {
-  const { navigate } = useApp();
+  const { navigate, surahMarkers, setSurahMarker, showToast } = useApp();
   const { speakArabicText, isSpeakingLabel, playAyah, track, isPlaying } = useAudio();
   const [selectedLetter, setSelectedLetter] = useState<ArabicLetter>(ARABIC_ALPHABET[0]);
 
@@ -374,139 +374,117 @@ export const LearnLessonPage: React.FC<LearnLessonPageProps> = ({ slug }) => {
       );
     }
 
-    // surah-structure
-    const playingFatihah = isPlaying && track?.surahId === 1;
-    const playingIkhlas = isPlaying && track?.surahId === 112;
-
+    // Full readable Surahs with one-tap reading marker (Nishan)
+    const fullSurahIds = [1, 103, 108, 112, 113, 114];
     return (
       <div className="space-y-6">
-        {/* Step-by-step Flow */}
-        <section className="rounded-2xl border border-[#E0E6E2] bg-[#FFFFFF] p-6 sm:p-7 dark:border-[#273430] dark:bg-[#141C19]">
-          <h2 className="font-display text-2xl font-semibold text-[#17211D] dark:text-[#EAF0EC]">
-            1. Preparation, Wudu &amp; Calm Focus
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#35463E] dark:text-[#C4D1CB]">
-            Perform Wudu, sit respectfully in a clean place (facing the Qibla if easy), pause distractions, and make a sincere intention to recite and understand the words of Allah.
-          </p>
-          <p dir="rtl" className="mt-2 text-right font-urdu text-lg leading-[2.1] text-[#24322C] dark:text-[#D3DDD8]">
-            وضو کریں، پاک جگہ پر ادب اور سکون سے بیٹھیں اور اللہ کے کلام کو سمجھنے اور صحیح ادائیگی کی نیت کریں۔
-          </p>
-        </section>
-
-        <section className="rounded-2xl border border-[#E0E6E2] bg-[#FFFFFF] p-6 sm:p-7 dark:border-[#273430] dark:bg-[#141C19]">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#1D6A5F]/25 bg-[#F1F7F4] p-5 dark:border-[#55A99B]/30 dark:bg-[#14221E]">
+          <div>
             <h2 className="font-display text-2xl font-semibold text-[#17211D] dark:text-[#EAF0EC]">
-              2. Start with Ta&apos;awwuz (Seeking Refuge)
+              Read Complete Surahs &amp; Save Your Spot (نشان)
             </h2>
-            <button
-              type="button"
-              onClick={() => speakArabicText('أَعُوذُ بِٱللَّٰهِ مِنَ ٱلشَّيْطَانِ ٱلرَّجِيمِ', 'taawwuz')}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#E0E6E2] px-3 text-xs font-medium text-[#1D6A5F] cursor-pointer dark:border-[#273430] dark:text-[#65BBA9]"
-            >
-              {isSpeakingLabel === 'taawwuz' ? <Square className="h-3 w-3 fill-current" /> : <Volume2 className="h-3.5 w-3.5" />}
-              <span>{isSpeakingLabel === 'taawwuz' ? 'Stop' : 'Listen'}</span>
-            </button>
+            <p className="mt-1 text-xs text-[#35463E] dark:text-[#C4D1CB]">
+              Recite complete Surahs right here. Whenever you stop, tap <strong>Mark Here</strong> on any Ayat to save your exact spot!
+            </p>
           </div>
-          <p dir="rtl" className="mt-4 text-right font-arabic text-3xl text-[#17211D] dark:text-[#EAF0EC]">
-            أَعُوذُ بِٱللَّٰهِ مِنَ ٱلشَّيْطَانِ ٱلرَّجِيمِ
-          </p>
-          <p className="mt-2 text-xs italic text-[#52625B] dark:text-[#9AA9A2]">
-            A&apos;oozu billaahi minash-shaytaanir-rajeem — &ldquo;I seek refuge in Allah from the accursed Satan.&rdquo;
-          </p>
-        </section>
+          <button
+            type="button"
+            onClick={() => navigate({ page: 'quran' })}
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#1D6A5F] px-4 text-xs font-medium text-white cursor-pointer dark:bg-[#2A7F72]"
+          >
+            <span>Open All 114 Surahs</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
 
-        <section className="rounded-2xl border border-[#E0E6E2] bg-[#FFFFFF] p-6 sm:p-7 dark:border-[#273430] dark:bg-[#141C19]">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-display text-2xl font-semibold text-[#17211D] dark:text-[#EAF0EC]">
-              3. Recite Tasmiyah (Bismillah)
-            </h2>
-            <button
-              type="button"
-              onClick={() => speakArabicText('بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ', 'tasmiyah')}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#E0E6E2] px-3 text-xs font-medium text-[#1D6A5F] cursor-pointer dark:border-[#273430] dark:text-[#65BBA9]"
+        {fullSurahIds.map((sid) => {
+          const surah = BUNDLED_SURAHS[sid];
+          if (!surah) return null;
+          const isThisPlaying = isPlaying && track?.surahId === sid;
+          const markedAyah = surahMarkers[sid] ?? null;
+
+          return (
+            <section
+              key={sid}
+              className="overflow-hidden rounded-2xl border border-[#E0E6E2] bg-[#FFFFFF] dark:border-[#273430] dark:bg-[#141C19]"
             >
-              {isSpeakingLabel === 'tasmiyah' ? <Square className="h-3 w-3 fill-current" /> : <Volume2 className="h-3.5 w-3.5" />}
-              <span>{isSpeakingLabel === 'tasmiyah' ? 'Stop' : 'Listen'}</span>
-            </button>
-          </div>
-          <p dir="rtl" className="mt-4 text-right font-arabic text-3xl text-[#17211D] dark:text-[#EAF0EC]">
-            بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-[#35463E] dark:text-[#C4D1CB]">
-            Begin every Surah with Bismillah <strong>except Surah At-Tawbah (Surah 9)</strong>, where you start directly after Ta&apos;awwuz without Bismillah.
-          </p>
-          <p dir="rtl" className="mt-1.5 text-right font-urdu text-lg leading-[2] text-[#24322C] dark:text-[#D3DDD8]">
-            ہر سورت کے شروع میں بسم اللہ پڑھیں، سوائے سورۃ التوبہ (سورۃ نمبر 9) کے — وہاں صرف اعوذ باللہ پڑھ کر سورت شروع کریں۔
-          </p>
-        </section>
-
-        {/* Waqf Marks Reference */}
-        <section className="rounded-2xl border border-[#E0E6E2] bg-[#FFFFFF] p-6 sm:p-7 dark:border-[#273430] dark:bg-[#141C19]">
-          <h2 className="font-display text-2xl font-semibold text-[#17211D] dark:text-[#EAF0EC]">
-            4. Follow Pause Marks (Waqf · رموزِ اوقاف)
-          </h2>
-          <p className="mt-1 text-xs text-[#52625B] dark:text-[#9AA9A2]">
-            Stopping at the right marks preserves meaning and keeps your breath calm.
-          </p>
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {WAQF_MARKS.map((w) => (
-              <div
-                key={w.name}
-                className="flex items-start gap-3.5 rounded-xl border border-[#EDF1EE] bg-[#F8FAF8] p-3.5 dark:border-[#222E2A] dark:bg-[#101816]"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#FFFFFF] font-arabic text-2xl text-[#1D6A5F] border border-[#E0E6E2] dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#65BBA9]">
-                  {w.symbol}
-                </span>
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[#17211D] dark:text-[#EAF0EC]">{w.name}</p>
-                  <p className="mt-0.5 text-xs text-[#52625B] dark:text-[#9AA9A2]">{w.meaningEn}</p>
-                  <p dir="rtl" className="mt-0.5 text-right font-urdu text-sm text-[#2D3D36] dark:text-[#C8D4CE]">
-                    {w.meaningUr}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EDF1EE] bg-[#F8FAF8] px-5 py-4 dark:border-[#222E2A] dark:bg-[#101816]">
+                <div>
+                  <h3 className="font-display text-2xl font-semibold text-[#17211D] dark:text-[#EAF0EC]">
+                    Surah {surah.meta.englishName} ({surah.meta.number})
+                  </h3>
+                  <p className="text-xs text-[#52625B] tabular-nums dark:text-[#9AA9A2]">
+                    {surah.meta.englishNameTranslation} · {surah.meta.numberOfAyahs} verses
+                    {markedAyah ? ` · Marked at Ayat ${markedAyah}` : ''}
                   </p>
                 </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => playAyah(sid, 1, true, 'arabic')}
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#1D6A5F] px-3.5 text-xs font-medium text-white cursor-pointer dark:bg-[#2A7F72]"
+                  >
+                    {isThisPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                    <span>{isThisPlaying ? 'Pause' : 'Play'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate({ page: 'surah', surahId: sid })}
+                    className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[#E0E6E2] px-3 text-xs font-medium text-[#17211D] cursor-pointer dark:border-[#273430] dark:text-[#EAF0EC]"
+                  >
+                    <span>Full Page</span>
+                  </button>
+                </div>
               </div>
-            ))}
-          </div>
-        </section>
 
-        {/* Tarteel + Real Qari Audio */}
-        <section className="rounded-2xl border border-[#1D6A5F]/25 bg-[#F1F7F4] p-6 sm:p-7 dark:border-[#55A99B]/30 dark:bg-[#14221E]">
-          <h2 className="font-display text-2xl font-semibold text-[#17211D] dark:text-[#EAF0EC]">
-            5. Read with Tarteel (Measured Rhythm) &amp; Listen to Qari Examples
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#35463E] dark:text-[#C4D1CB]">
-            Recite slowly and clearly — pause at the end of every Ayah (round verse marker), turn the final vowel into a quiet stop, honor Sajdah Tilawat prostrations when marked, and close with a short dua or Sadaqallahul-Azeem.
-          </p>
-
-          <div className="mt-5 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => playAyah(1, 1, true, 'arabic')}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#1D6A5F] px-4 text-xs font-medium text-white hover:bg-[#155249] cursor-pointer dark:bg-[#2A7F72]"
-            >
-              {playingFatihah ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-              <span>{playingFatihah ? 'Pause Surah Al-Fatihah' : 'Play Surah Al-Fatihah (1:1–7)'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => playAyah(112, 1, true, 'arabic')}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#1D6A5F]/35 bg-[#FFFFFF] px-4 text-xs font-medium text-[#1D6A5F] hover:bg-[#E9F2EE] cursor-pointer dark:border-[#55A99B]/35 dark:bg-[#101816] dark:text-[#7AC6B9]"
-            >
-              {playingIkhlas ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-              <span>{playingIkhlas ? 'Pause Surah Al-Ikhlas' : 'Play Surah Al-Ikhlas (112:1–4)'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => navigate({ page: 'quran' })}
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-4 text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC]"
-            >
-              <span>Browse 114 Surahs</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </section>
+              <div className="divide-y divide-[#EDF1EE] px-5 dark:divide-[#222E2A]">
+                {surah.ayahs.map((ayah) => {
+                  const isMarked = markedAyah === ayah.numberInSurah;
+                  return (
+                    <div
+                      key={ayah.numberInSurah}
+                      className={`py-5 ${
+                        isMarked
+                          ? '-mx-5 border border-[#9A7D43]/40 bg-[#FBF6EA]/75 px-5 dark:border-[#D4B36A]/35 dark:bg-[#231F16]/80'
+                          : ''
+                      }`}
+                    >
+                      <div className="mb-3 flex items-center justify-between gap-2">
+                        <span className="text-xs font-semibold text-[#1D6A5F] tabular-nums dark:text-[#65BBA9]">
+                          {sid}:{ayah.numberInSurah}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSurahMarker(sid, ayah.numberInSurah, surah.meta.englishName);
+                            showToast(`Nishan saved at ${surah.meta.englishName} Ayat ${ayah.numberInSurah}`);
+                          }}
+                          className={`inline-flex min-h-[34px] items-center gap-1 rounded-lg border px-2.5 text-[11px] font-medium cursor-pointer ${
+                            isMarked
+                              ? 'border-[#9A7D43] bg-[#9A7D43] text-white'
+                              : 'border-[#E0E6E2] text-[#52625B] hover:border-[#9A7D43]/60 dark:border-[#273430] dark:text-[#9AA9A2]'
+                          }`}
+                        >
+                          {isMarked ? <BookmarkCheck className="h-3.5 w-3.5" /> : <Flag className="h-3.5 w-3.5" />}
+                          <span>{isMarked ? 'Marked' : 'Mark Here'}</span>
+                        </button>
+                      </div>
+                      <p dir="rtl" className="break-words text-right font-arabic text-3xl leading-[2.2] text-[#17211D] dark:text-[#EAF0EC]">
+                        {ayah.arabic}
+                      </p>
+                      <p dir="rtl" className="mt-2 text-right font-urdu text-base text-[#24322C] dark:text-[#D3DDD8]">
+                        {ayah.urdu}
+                      </p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#52625B] dark:text-[#9AA9A2]">
+                        {ayah.english}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
       </div>
     );
   };
@@ -552,12 +530,12 @@ export const LearnLessonPage: React.FC<LearnLessonPageProps> = ({ slug }) => {
 
       <div className="mt-8">{renderBody()}</div>
 
-      <nav aria-label="Lesson navigation" className="mt-10 flex items-center justify-between gap-4 border-t border-[#E0E6E2] pt-6 dark:border-[#273430]">
+      <nav aria-label="Lesson navigation" className="mt-10 flex items-center justify-between gap-2 border-t border-[#E0E6E2] pt-6 dark:border-[#273430]">
         {prevLesson ? (
           <button
             type="button"
             onClick={() => navigate({ page: 'learn-lesson', slug: prevLesson.slug })}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-4 text-left text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC]"
+            className="inline-flex min-h-[44px] min-w-0 max-w-[44%] items-center gap-1.5 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3 text-left text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC]"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" />
             <span className="truncate">{prevLesson.titleEn}</span>
@@ -569,7 +547,7 @@ export const LearnLessonPage: React.FC<LearnLessonPageProps> = ({ slug }) => {
         <button
           type="button"
           onClick={() => navigate({ page: 'learn-quran' })}
-          className="text-xs font-medium text-[#52625B] hover:text-[#1D6A5F] cursor-pointer dark:text-[#9AA9A2]"
+          className="hidden text-xs font-medium text-[#52625B] hover:text-[#1D6A5F] sm:inline cursor-pointer dark:text-[#9AA9A2]"
         >
           All Lessons
         </button>
@@ -578,7 +556,7 @@ export const LearnLessonPage: React.FC<LearnLessonPageProps> = ({ slug }) => {
           <button
             type="button"
             onClick={() => navigate({ page: 'learn-lesson', slug: nextLesson.slug })}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-4 text-right text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC]"
+            className="inline-flex min-h-[44px] min-w-0 max-w-[44%] items-center gap-1.5 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3 text-right text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC]"
           >
             <span className="truncate">{nextLesson.titleEn}</span>
             <ArrowRight className="h-4 w-4 shrink-0" />

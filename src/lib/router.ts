@@ -75,7 +75,12 @@ export function parseRoute(pathname: string): Route {
   if (parts[0] === 'history') {
     if (parts.length === 1) return { page: 'history' };
     if (parts[1] === 'prophet' && parts.length >= 3) {
-      return { page: 'prophet-detail', slug: decodeURIComponent(parts[2]) };
+      const ch = parts[3] ? Number(parts[3]) : undefined;
+      return {
+        page: 'prophet-detail',
+        slug: decodeURIComponent(parts[2]),
+        chapter: ch && Number.isInteger(ch) && ch >= 1 && ch <= 6 ? ch : undefined,
+      };
     }
     if (parts[1] === 'key' && parts.length >= 3) {
       return { page: 'history-key', keySlug: decodeURIComponent(parts[2]) };
@@ -147,8 +152,8 @@ export function parseRoute(pathname: string): Route {
     return { page: 'eids' };
   }
 
-  if (parts[0] === 'studio' || parts[0] === 'art' || parts[0] === 'maker' || parts[0] === 'poster') {
-    return { page: 'studio' };
+  if (parts[0] === 'tasbeeh' || parts[0] === 'tasbih' || parts[0] === 'zikr' || parts[0] === 'dhikr') {
+    return { page: 'tasbeeh' };
   }
 
   if (parts[0] === 'bookmarks') return { page: 'bookmarks' };
@@ -188,7 +193,7 @@ export function routeToPath(route: Route): string {
     case 'history-detail':
       return `/history/${encodeURIComponent(route.slug)}`;
     case 'prophet-detail':
-      return `/history/prophet/${encodeURIComponent(route.slug)}`;
+      return `/history/prophet/${encodeURIComponent(route.slug)}${route.chapter && route.chapter > 1 ? `/${route.chapter}` : ''}`;
     case 'history-key':
       return `/history/key/${encodeURIComponent(route.keySlug)}`;
     case 'history-search':
@@ -227,8 +232,8 @@ export function routeToPath(route: Route): string {
       return '/eids';
     case 'eid-detail':
       return `/eids/${encodeURIComponent(route.slug)}`;
-    case 'studio':
-      return '/studio';
+    case 'tasbeeh':
+      return '/tasbeeh';
     case 'bookmarks':
       return '/bookmarks';
     case 'offline':

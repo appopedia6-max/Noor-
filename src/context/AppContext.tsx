@@ -34,6 +34,9 @@ interface AppContextValue {
   setSearchOpen: (open: boolean) => void;
   lastRead: LastRead | null;
   setLastRead: (entry: LastRead) => void;
+  surahMarkers: Record<number, number>;
+  setSurahMarker: (surahId: number, ayahNumber: number, surahName: string) => void;
+  clearSurahMarker: (surahId: number) => void;
   offlineSurahIds: number[];
   refreshOfflineList: () => Promise<void>;
   counters: Record<string, number>;
@@ -75,6 +78,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return saved ? (JSON.parse(saved) as LastRead) : null;
     } catch {
       return null;
+    }
+  });
+  const [surahMarkers, setSurahMarkers] = useState<Record<number, number>>(() => {
+    try {
+      const saved = localStorage.getItem('noor-surah-markers');
+      return saved ? (JSON.parse(saved) as Record<number, number>) : {};
+    } catch {
+      return {};
     }
   });
   const [offlineSurahIds, setOfflineSurahIds] = useState<number[]>([]);
@@ -130,6 +141,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     try {
       localStorage.setItem('noor-last-read', JSON.stringify(entry));
     } catch {}
+  }, []);
+
+  const setSurahMarker = useCallback(
+    (surahId: number, ayahNumber: number, surahName: string) => {
+      setSurahMarkers((prev) => {
+        const next = { ...prev, [surahId]: ayahNumber };
+        try {
+          localStorage.setItem('noor-surah-markers', JSON.stringify(next));
+        } catch {}
+        return next;
+      });
+      setLastRead({ surahId, ayahNumber, surahName, timestamp: Date.now() });
+    },
+    [setLastRead]
+  );
+
+  const clearSurahMarker = useCallback((surahId: number) => {
+    setSurahMarkers((prev) => {
+      const next = { ...prev };
+      delete next[surahId];
+      try {
+        localStorage.setItem('noor-surah-markers', JSON.stringify(next));
+      } catch {}
+      return next;
+    });
   }, []);
 
   const refreshOfflineList = useCallback(async () => {
@@ -215,6 +251,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setSearchOpen,
         lastRead,
         setLastRead,
+        surahMarkers,
+        setSurahMarker,
+        clearSurahMarker,
         offlineSurahIds,
         refreshOfflineList,
         counters,

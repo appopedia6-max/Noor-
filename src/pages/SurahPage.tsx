@@ -2,11 +2,12 @@ import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
+  BookmarkCheck,
   Check,
   Copy,
   Download,
   ExternalLink,
+  Flag,
   Loader2,
   Pause,
   Play,
@@ -26,7 +27,17 @@ interface SurahPageProps {
 }
 
 export const SurahPage: React.FC<SurahPageProps> = ({ surahId }) => {
-  const { navigate, settings, setLastRead, offlineSurahIds, refreshOfflineList, showToast } = useApp();
+  const {
+    navigate,
+    settings,
+    setLastRead,
+    surahMarkers,
+    setSurahMarker,
+    clearSurahMarker,
+    offlineSurahIds,
+    refreshOfflineList,
+    showToast,
+  } = useApp();
   const { track, isPlaying, playAyah } = useAudio();
   const [data, setData] = useState<SurahContent | null>(() => BUNDLED_SURAHS[surahId] ?? null);
   const [loading, setLoading] = useState(!BUNDLED_SURAHS[surahId]);
@@ -35,6 +46,7 @@ export const SurahPage: React.FC<SurahPageProps> = ({ surahId }) => {
 
   const meta = getSurahMeta(surahId);
   const isSavedOffline = offlineSurahIds.includes(surahId) || Boolean(BUNDLED_SURAHS[surahId]);
+  const markedAyah = surahMarkers[surahId] ?? null;
 
   useEffect(() => {
     let cancelled = false;
@@ -207,16 +219,39 @@ export const SurahPage: React.FC<SurahPageProps> = ({ surahId }) => {
             path={`/quran/${meta.number}`}
             showLabel
           />
-
-          <button
-            type="button"
-            onClick={() => navigate({ page: 'learn-lesson', slug: 'surah-structure' })}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3 text-xs font-medium text-[#52625B] hover:bg-[#F0F3F0] hover:text-[#1D6A5F] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#9AA9A2] dark:hover:bg-[#1D2724] dark:hover:text-[#55A99B]"
-          >
-            <BookOpen className="h-3.5 w-3.5" />
-            <span>Reading Structure</span>
-          </button>
         </div>
+
+        {/* Saved Reading Marker (Nishan) Quick Jump */}
+        {markedAyah && (
+          <div className="mx-auto mt-5 flex max-w-xl flex-wrap items-center justify-between gap-2 rounded-xl border border-[#9A7D43]/40 bg-[#FBF6EA] px-4 py-2.5 text-left text-xs dark:border-[#CFAF6E]/35 dark:bg-[#231F16]">
+            <div className="flex items-center gap-2 font-medium text-[#705926] dark:text-[#E2C88C]">
+              <BookmarkCheck className="h-4 w-4 shrink-0" />
+              <span>Reading mark (نشان) at Ayat {markedAyah}</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  const el = document.getElementById(`ayah-${markedAyah}`);
+                  el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }}
+                className="font-semibold text-[#1D6A5F] hover:underline cursor-pointer dark:text-[#65BBA9]"
+              >
+                Jump to Ayat {markedAyah}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  clearSurahMarker(meta.number);
+                  showToast('Reading mark cleared');
+                }}
+                className="text-[#6F6A5F] hover:text-[#17211D] cursor-pointer dark:text-[#A49E90] dark:hover:text-white"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+        )}
       </header>
 
       <ReaderToolbar />
@@ -254,13 +289,16 @@ export const SurahPage: React.FC<SurahPageProps> = ({ surahId }) => {
           {data?.ayahs.map((ayah) => {
             const activeAudio =
               track?.surahId === meta.number && track?.ayahNumber === ayah.numberInSurah;
+            const isMarked = markedAyah === ayah.numberInSurah;
             return (
               <article
                 key={ayah.numberInSurah}
                 id={`ayah-${ayah.numberInSurah}`}
                 className={`py-8 transition-colors ${
-                  activeAudio
-                    ? '-mx-4 rounded-xl bg-[#1D6A5F]/[0.05] px-4 sm:-mx-6 sm:px-6 dark:bg-[#55A99B]/[0.08]'
+                  isMarked
+                    ? '-mx-3 rounded-xl border border-[#9A7D43]/40 bg-[#FBF6EA]/75 px-3 sm:-mx-5 sm:px-5 dark:border-[#CFAF6E]/35 dark:bg-[#231F16]/80'
+                    : activeAudio
+                    ? '-mx-3 rounded-xl bg-[#1D6A5F]/[0.05] px-3 sm:-mx-5 sm:px-5 dark:bg-[#55A99B]/[0.08]'
                     : ''
                 }`}
               >
@@ -307,7 +345,24 @@ export const SurahPage: React.FC<SurahPageProps> = ({ surahId }) => {
                     </button>
                   </div>
 
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSurahMarker(meta.number, ayah.numberInSurah, meta.englishName);
+                        showToast(`Nishan saved at ${meta.englishName} Ayat ${ayah.numberInSurah}`);
+                      }}
+                      title="Mark your reading spot here (نشان لگائیں)"
+                      className={`inline-flex min-h-[38px] items-center gap-1 rounded-lg border px-2.5 text-xs font-medium transition-colors cursor-pointer ${
+                        isMarked
+                          ? 'border-[#9A7D43] bg-[#9A7D43] text-white dark:border-[#CFAF6E] dark:bg-[#B49048]'
+                          : 'border-[#E0E6E2] text-[#52625B] hover:border-[#9A7D43]/60 hover:text-[#705926] dark:border-[#273430] dark:text-[#9AA9A2] dark:hover:text-[#E2C88C]'
+                      }`}
+                    >
+                      {isMarked ? <BookmarkCheck className="h-3.5 w-3.5" /> : <Flag className="h-3.5 w-3.5" />}
+                      <span className="hidden sm:inline">{isMarked ? 'Marked' : 'Mark Here'}</span>
+                    </button>
+
                     <button
                       type="button"
                       onClick={() => playAyah(meta.number, ayah.numberInSurah, true)}
@@ -381,15 +436,15 @@ export const SurahPage: React.FC<SurahPageProps> = ({ surahId }) => {
       )}
 
       {/* Surah Navigation Footer */}
-      <div className="mt-10 flex items-center justify-between gap-4 border-t border-[#E0E6E2] pt-6 dark:border-[#273430]">
+      <div className="mt-10 flex items-center justify-between gap-3 border-t border-[#E0E6E2] pt-6 dark:border-[#273430]">
         {prevSurah ? (
           <button
             type="button"
             onClick={() => navigate({ page: 'surah', surahId: prevSurah.number })}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-4 text-left text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC] dark:hover:bg-[#1D2724]"
+            className="inline-flex min-h-[44px] min-w-0 max-w-[48%] items-center gap-2 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3.5 text-left text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC] dark:hover:bg-[#1D2724]"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" />
-            <span className="truncate">Prev: {prevSurah.englishName}</span>
+            <span className="truncate">{prevSurah.englishName}</span>
           </button>
         ) : (
           <span />
@@ -399,9 +454,9 @@ export const SurahPage: React.FC<SurahPageProps> = ({ surahId }) => {
           <button
             type="button"
             onClick={() => navigate({ page: 'surah', surahId: nextSurah.number })}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-4 text-right text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC] dark:hover:bg-[#1D2724]"
+            className="inline-flex min-h-[44px] min-w-0 max-w-[48%] items-center gap-2 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3.5 text-right text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC] dark:hover:bg-[#1D2724]"
           >
-            <span className="truncate">Next: {nextSurah.englishName}</span>
+            <span className="truncate">{nextSurah.englishName}</span>
             <ArrowRight className="h-4 w-4 shrink-0" />
           </button>
         ) : (
