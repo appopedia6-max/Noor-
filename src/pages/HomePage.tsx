@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Bookmark,
   BookOpen,
@@ -18,14 +18,12 @@ import {
   Users,
   WifiOff,
 } from 'lucide-react';
-import heroSingleImg from '../assets/images/studio_bg_marble_arch_1798718036495.jpg';
 import { DailyIslamicCard } from '../components/DailyIslamicCard';
-import { ImageWithFallback } from '../components/ImageWithFallback';
 import { PWAInstallButton } from '../components/PWAInstallButton';
 import { useApp } from '../context/AppContext';
 import { useBookmarks } from '../context/BookmarksContext';
 import { TOTAL_NAMES_COUNT } from '../data/muslimNamesData';
-import { getTodayDates } from '../lib/islamicDate';
+import { getSavedHijriOffset, getTodayDates, saveHijriOffset } from '../lib/islamicDate';
 import type { Route } from '../types';
 
 const SECTIONS: {
@@ -124,18 +122,60 @@ const SECTIONS: {
 export const HomePage: React.FC = () => {
   const { navigate, setSearchOpen, theme, toggleTheme, lastRead, offlineSurahIds } = useApp();
   const { bookmarks } = useBookmarks();
-  const today = useMemo(() => getTodayDates(), []);
+  const [hijriOffset, setHijriOffset] = useState<number>(() => getSavedHijriOffset());
+  const [adjustOpen, setAdjustOpen] = useState(false);
+
+  const today = useMemo(() => getTodayDates(new Date(), hijriOffset), [hijriOffset]);
+
+  const handleOffsetChange = (next: number) => {
+    setHijriOffset(next);
+    saveHijriOffset(next);
+    setAdjustOpen(false);
+  };
 
   return (
-    <main className="mx-auto max-w-5xl px-4 pt-8 pb-12 sm:px-6 sm:pt-12">
-      {/* Centered Hero Title + Single Serene Image Below */}
+    <main className="mx-auto w-full max-w-5xl px-4 pt-8 pb-12 sm:px-6 sm:pt-12">
+      {/* Centered Hero Title + Daily 3D Islamic Picture Directly Below */}
       <section className="mx-auto max-w-4xl text-center">
-        <p className="inline-flex items-center gap-2 text-xs font-medium text-[#52625B] dark:text-[#9AA9A2]">
-          <CalendarDays className="h-3.5 w-3.5 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.8} />
-          <span>{today.gregorian}</span>
-          <span aria-hidden="true">·</span>
-          <span className="text-[#1D6A5F] dark:text-[#55A99B]">{today.hijri}</span>
-        </p>
+        <div className="flex flex-col items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-medium text-[#52625B] dark:text-[#9AA9A2]">
+            <CalendarDays className="h-3.5 w-3.5 shrink-0 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.8} />
+            <span>{today.gregorian}</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-semibold text-[#1D6A5F] dark:text-[#55A99B]">{today.hijri}</span>
+            <button
+              type="button"
+              onClick={() => setAdjustOpen((v) => !v)}
+              className="text-[11px] underline decoration-dotted underline-offset-2 text-[#52625B] hover:text-[#1D6A5F] cursor-pointer dark:text-[#9AA9A2] dark:hover:text-[#55A99B]"
+            >
+              Adjust
+            </button>
+          </div>
+
+          {adjustOpen && (
+            <div className="mt-1 flex flex-wrap items-center justify-center gap-1.5 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-2.5 py-1.5 text-[11px] dark:border-[#273430] dark:bg-[#141C19]">
+              <span className="text-[#52625B] dark:text-[#9AA9A2]">Moon sighting:</span>
+              {([-1, 0, 1] as const).map((val) => {
+                const label = val === -1 ? '−1 Day' : val === 0 ? 'Umm al-Qura' : '+1 Day';
+                const active = hijriOffset === val;
+                return (
+                  <button
+                    key={val}
+                    type="button"
+                    onClick={() => handleOffsetChange(val)}
+                    className={`rounded-md px-2 py-1 font-medium cursor-pointer ${
+                      active
+                        ? 'bg-[#1D6A5F] text-white dark:bg-[#2A7F72]'
+                        : 'text-[#17211D] hover:bg-[#F0F3F0] dark:text-[#EAF0EC] dark:hover:bg-[#1D2724]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
 
         <div className="mt-4">
           <p className="ornament-rule font-arabic text-3xl text-[#1D6A5F] sm:text-4xl dark:text-[#55A99B]">
@@ -152,15 +192,8 @@ export const HomePage: React.FC = () => {
           </p>
         </div>
 
-        {/* Single Serene Hero Photograph Below Brand Name */}
-        <div className="mt-7 overflow-hidden rounded-2xl border border-[#E0E6E2] dark:border-[#273430]">
-          <ImageWithFallback
-            src={heroSingleImg}
-            alt="Sunlit carved marble Islamic archways with warm morning light"
-            containerClassName="aspect-[16/9] max-h-[420px] w-full"
-            className="h-full w-full object-cover"
-          />
-        </div>
+        {/* Daily Ready-Made 3D Islamic Picture directly in the hero spot */}
+        <DailyIslamicCard hijriDate={today.hijri} placement="hero" />
       </section>
 
       {/* Beautiful Icon-on-Top Library Grid */}
@@ -178,13 +211,13 @@ export const HomePage: React.FC = () => {
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF4F1] text-[#1D6A5F] transition-colors group-hover:bg-[#1D6A5F] group-hover:text-white dark:bg-[#1C2A25] dark:text-[#65BBA9] dark:group-hover:bg-[#2A7F72] dark:group-hover:text-white">
                   <Icon className="h-5.5 w-5.5" strokeWidth={1.7} />
                 </span>
-                <span className="mt-3 font-display text-lg font-semibold leading-tight text-[#17211D] group-hover:text-[#1D6A5F] sm:text-xl dark:text-[#EAF0EC] dark:group-hover:text-[#55A99B]">
+                <span className="mt-3 break-words font-display text-lg font-semibold leading-tight text-[#17211D] group-hover:text-[#1D6A5F] sm:text-xl dark:text-[#EAF0EC] dark:group-hover:text-[#55A99B]">
                   {item.title}
                 </span>
                 <span dir="rtl" className="mt-0.5 font-arabic text-base text-[#1D6A5F]/85 dark:text-[#65BBA9]/85">
                   {item.arabic}
                 </span>
-                <span className="mt-1 line-clamp-2 text-[11px] leading-snug text-[#52625B] dark:text-[#9AA9A2]">
+                <span className="mt-1 break-words text-[11px] leading-snug text-[#52625B] dark:text-[#9AA9A2]">
                   {item.subtitle}
                 </span>
               </button>
@@ -192,9 +225,6 @@ export const HomePage: React.FC = () => {
           })}
         </div>
       </section>
-
-      {/* Daily Ready-Made 3D Islamic Picture (Auto-rotates daily: Hadith / Dua / Durood / Quran) */}
-      <DailyIslamicCard />
 
       {/* Quiet Utility Row */}
       <section className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-xs font-medium text-[#52625B] dark:text-[#9AA9A2]">

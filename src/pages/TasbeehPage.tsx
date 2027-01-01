@@ -175,7 +175,7 @@ export const TasbeehPage: React.FC = () => {
                   : 'border-[#E0E6E2] bg-[#FFFFFF] text-[#17211D] hover:bg-[#F3F6F4] dark:border-[#273430] dark:bg-[#141C19] dark:text-[#EAF0EC]'
               }`}
             >
-              <span className="block truncate text-xs font-semibold">{p.labelEn}</span>
+              <span className="block break-words text-xs font-semibold leading-snug">{p.labelEn}</span>
               <span className={`mt-0.5 block text-[11px] tabular-nums ${active ? 'text-white/85' : 'text-[#52625B] dark:text-[#9AA9A2]'}`}>
                 Target {p.target}
               </span>

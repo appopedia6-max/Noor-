@@ -281,7 +281,7 @@ export const HadithDetailPage: React.FC<HadithDetailPageProps> = ({ id, lang = '
       </article>
 
       {/* Prev / Next Hadith */}
-      <div className="mt-8 flex items-center justify-between gap-4">
+      <div className="mt-8 flex items-stretch justify-between gap-2.5 sm:gap-4">
         {prev ? (
           <button
             type="button"
@@ -292,10 +292,10 @@ export const HadithDetailPage: React.FC<HadithDetailPageProps> = ({ id, lang = '
                 lang: activeLang === 'all' ? undefined : activeLang,
               })
             }
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-4 text-left text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC] dark:hover:bg-[#1D2724]"
+            className="inline-flex min-h-[44px] min-w-0 max-w-[49%] items-center gap-2 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3 py-2 text-left text-xs font-medium leading-snug text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC] dark:hover:bg-[#1D2724]"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" />
-            <span className="max-w-[160px] truncate sm:max-w-[260px]">{prev.titleEn}</span>
+            <span className="break-words">{prev.titleEn}</span>
           </button>
         ) : (
           <span />
@@ -311,9 +311,9 @@ export const HadithDetailPage: React.FC<HadithDetailPageProps> = ({ id, lang = '
                 lang: activeLang === 'all' ? undefined : activeLang,
               })
             }
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#1D6A5F] px-4 text-right text-xs font-medium text-white hover:bg-[#155249] cursor-pointer dark:bg-[#2A7F72]"
+            className="inline-flex min-h-[44px] min-w-0 max-w-[49%] items-center gap-2 rounded-lg bg-[#1D6A5F] px-3 py-2 text-right text-xs font-medium leading-snug text-white hover:bg-[#155249] cursor-pointer dark:bg-[#2A7F72]"
           >
-            <span className="max-w-[160px] truncate sm:max-w-[260px]">{next.titleEn}</span>
+            <span className="break-words">{next.titleEn}</span>
             <ArrowRight className="h-4 w-4 shrink-0" />
           </button>
         ) : (

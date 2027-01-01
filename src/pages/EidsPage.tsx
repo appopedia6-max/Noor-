@@ -255,15 +255,15 @@ export const EidDetailPage: React.FC<EidDetailPageProps> = ({ slug }) => {
       </div>
 
       {/* Prev / Next */}
-      <nav aria-label="Occasion navigation" className="mt-8 flex items-center justify-between gap-2 border-t border-[#E0E6E2] pt-6 sm:gap-4 dark:border-[#273430]">
+      <nav aria-label="Occasion navigation" className="mt-8 flex items-stretch justify-between gap-2 border-t border-[#E0E6E2] pt-6 sm:gap-4 dark:border-[#273430]">
         {prevEid ? (
           <button
             type="button"
             onClick={() => navigate({ page: 'eid-detail', slug: prevEid.slug })}
-            className="inline-flex min-h-[44px] min-w-0 max-w-[40%] items-center gap-1.5 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3 text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer sm:gap-2 sm:px-4 dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC]"
+            className="inline-flex min-h-[44px] min-w-0 max-w-[41%] items-center gap-1.5 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3 py-2 text-left text-xs font-medium leading-snug text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer sm:gap-2 sm:px-4 dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC]"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" />
-            <span className="truncate">{prevEid.nameEn}</span>
+            <span className="break-words">{prevEid.nameEn}</span>
           </button>
         ) : (
           <span />
@@ -272,7 +272,7 @@ export const EidDetailPage: React.FC<EidDetailPageProps> = ({ slug }) => {
         <button
           type="button"
           onClick={() => navigate({ page: 'eids' })}
-          className="shrink-0 whitespace-nowrap text-xs font-medium text-[#52625B] hover:text-[#1D6A5F] cursor-pointer dark:text-[#9AA9A2]"
+          className="shrink-0 self-center whitespace-nowrap text-xs font-medium text-[#52625B] hover:text-[#1D6A5F] cursor-pointer dark:text-[#9AA9A2]"
         >
           All Eids
         </button>
@@ -281,9 +281,9 @@ export const EidDetailPage: React.FC<EidDetailPageProps> = ({ slug }) => {
           <button
             type="button"
             onClick={() => navigate({ page: 'eid-detail', slug: nextEid.slug })}
-            className="inline-flex min-h-[44px] min-w-0 max-w-[40%] items-center gap-1.5 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3 text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer sm:gap-2 sm:px-4 dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC]"
+            className="inline-flex min-h-[44px] min-w-0 max-w-[41%] items-center gap-1.5 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3 py-2 text-right text-xs font-medium leading-snug text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer sm:gap-2 sm:px-4 dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC]"
           >
-            <span className="truncate">{nextEid.nameEn}</span>
+            <span className="break-words">{nextEid.nameEn}</span>
             <ArrowRight className="h-4 w-4 shrink-0" />
           </button>
         ) : (

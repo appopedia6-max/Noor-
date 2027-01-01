@@ -139,12 +139,16 @@ const DAILY_ENTRIES: DailyEntry[] = [
   },
 ];
 
-export const DailyIslamicCard: React.FC = () => {
+export const DailyIslamicCard: React.FC<{
+  hijriDate?: string;
+  placement?: 'hero' | 'section';
+}> = ({ hijriDate, placement = 'section' }) => {
   const { showToast } = useApp();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [busy, setBusy] = useState(false);
 
   const today = useMemo(() => getTodayDates(), []);
+  const displayHijri = hijriDate || today.hijri;
   const entry = useMemo(
     () => DAILY_ENTRIES[today.dayOfYear % DAILY_ENTRIES.length],
     [today.dayOfYear]
@@ -157,7 +161,7 @@ export const DailyIslamicCard: React.FC = () => {
       arabicText: entry.arabic,
       urduText: entry.urdu,
       englishText: entry.english,
-      referenceText: `${entry.kind} · ${entry.reference} · ${today.hijri}`,
+      referenceText: `${entry.kind} · ${entry.reference} · ${displayHijri}`,
       backgroundId: entry.bgId,
       stampId: entry.stampId,
       stampPosition: 'top-center',
@@ -175,7 +179,7 @@ export const DailyIslamicCard: React.FC = () => {
       scrimOpacity: 38,
       showWatermark: true,
     }),
-    [entry, today.hijri]
+    [entry, displayHijri]
   );
 
   useEffect(() => {
@@ -217,7 +221,7 @@ export const DailyIslamicCard: React.FC = () => {
       a.click();
       a.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 800);
-      showToast('Today\'s 3D Islamic picture downloaded');
+      showToast("Today's 3D Islamic picture downloaded");
     } finally {
       setBusy(false);
     }
@@ -246,24 +250,27 @@ export const DailyIslamicCard: React.FC = () => {
   };
 
   return (
-    <section className="mx-auto mt-10 max-w-4xl">
-      <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <p className="text-xs font-medium text-[#1D6A5F] dark:text-[#55A99B]">
-            Today&apos;s Ready-Made 3D Picture · {entry.kind}
-          </p>
-          <h2 className="font-display text-2xl font-semibold text-[#17211D] sm:text-3xl dark:text-[#EAF0EC]">
-            Daily Islamic Frame
-          </h2>
-        </div>
-        <div className="flex items-center gap-2">
+    <div className={placement === 'hero' ? 'mt-7 text-left' : 'mx-auto mt-10 max-w-4xl'}>
+      <div className="overflow-hidden rounded-2xl border border-[#E0E6E2] bg-[#0B110F] dark:border-[#273430]">
+        <canvas
+          ref={canvasRef}
+          className="block h-auto w-full"
+          aria-label={`Daily 3D ${entry.kind}: ${entry.english}`}
+        />
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5 px-0.5">
+        <p className="text-xs font-medium leading-snug text-[#52625B] dark:text-[#9AA9A2]">
+          <span className="text-[#1D6A5F] dark:text-[#55A99B]">Today&apos;s {entry.kind}</span> · {entry.reference}
+        </p>
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             disabled={busy}
             onClick={handleDownload}
             className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#1D6A5F] px-3.5 text-xs font-medium text-white hover:bg-[#155249] cursor-pointer dark:bg-[#2A7F72]"
           >
-            <Download className="h-3.5 w-3.5" />
+            <Download className="h-3.5 w-3.5 shrink-0" />
             <span>Download</span>
           </button>
           <button
@@ -272,19 +279,11 @@ export const DailyIslamicCard: React.FC = () => {
             onClick={handleShare}
             className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3.5 text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC]"
           >
-            <Share2 className="h-3.5 w-3.5" />
+            <Share2 className="h-3.5 w-3.5 shrink-0" />
             <span>Share</span>
           </button>
         </div>
       </div>
-
-      <div className="overflow-hidden rounded-2xl border border-[#E0E6E2] bg-[#0B110F] dark:border-[#273430]">
-        <canvas
-          ref={canvasRef}
-          className="block h-auto w-full"
-          aria-label={`Daily 3D ${entry.kind}: ${entry.english}`}
-        />
-      </div>
-    </section>
+    </div>
   );
 };

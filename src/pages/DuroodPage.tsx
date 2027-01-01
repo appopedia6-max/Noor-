@@ -50,10 +50,10 @@ export const DuroodIndexPage: React.FC = () => {
                   {idx + 1}
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate font-display text-lg font-semibold leading-snug text-[#17211D] group-hover:text-[#1D6A5F] dark:text-[#EAF0EC] dark:group-hover:text-[#55A99B]">
+                  <p className="break-words font-display text-lg font-semibold leading-snug text-[#17211D] group-hover:text-[#1D6A5F] dark:text-[#EAF0EC] dark:group-hover:text-[#55A99B]">
                     {item.titleEn}
                   </p>
-                  <p className="truncate text-[11px] text-[#52625B] dark:text-[#9AA9A2]">
+                  <p className="mt-0.5 break-words text-[11px] leading-snug text-[#52625B] dark:text-[#9AA9A2]">
                     {item.source}{count > 0 ? ` · Read ${count}x` : ` · Target ${item.recommendedCount}`}
                   </p>
                 </div>
@@ -99,7 +99,7 @@ export const DuroodDetailPage: React.FC<{ id: string }> = ({ id }) => {
         <span>/</span>
         <button type="button" onClick={() => navigate({ page: 'durood' })} className="hover:text-[#1D6A5F] cursor-pointer dark:hover:text-[#55A99B]">Durood</button>
         <span>/</span>
-        <span className="min-w-0 truncate text-[#17211D] dark:text-[#EAF0EC]">{item.titleEn}</span>
+        <span className="break-words text-[#17211D] dark:text-[#EAF0EC]">{item.titleEn}</span>
       </nav>
 
       <article className="overflow-hidden rounded-2xl border border-[#E0E6E2] bg-[#FFFFFF] p-5 sm:p-10 dark:border-[#273430] dark:bg-[#141C19]">
@@ -179,24 +179,24 @@ export const DuroodDetailPage: React.FC<{ id: string }> = ({ id }) => {
         </div>
       </article>
 
-      <div className="mt-8 flex items-center justify-between gap-3">
+      <div className="mt-8 flex items-stretch justify-between gap-2.5 sm:gap-3">
         {prev ? (
           <button
             type="button"
             onClick={() => navigate({ page: 'durood-detail', id: prev.id })}
-            className="inline-flex min-h-[44px] min-w-0 max-w-[48%] items-center gap-2 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3.5 text-xs font-medium text-[#17211D] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC]"
+            className="inline-flex min-h-[44px] min-w-0 max-w-[49%] items-center gap-2 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3 py-2 text-left text-xs font-medium leading-snug text-[#17211D] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC]"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" />
-            <span className="truncate">{prev.titleEn}</span>
+            <span className="break-words">{prev.titleEn}</span>
           </button>
         ) : <span />}
         {next ? (
           <button
             type="button"
             onClick={() => navigate({ page: 'durood-detail', id: next.id })}
-            className="inline-flex min-h-[44px] min-w-0 max-w-[48%] items-center gap-2 rounded-lg bg-[#1D6A5F] px-3.5 text-xs font-medium text-white cursor-pointer dark:bg-[#2A7F72]"
+            className="inline-flex min-h-[44px] min-w-0 max-w-[49%] items-center gap-2 rounded-lg bg-[#1D6A5F] px-3 py-2 text-right text-xs font-medium leading-snug text-white cursor-pointer dark:bg-[#2A7F72]"
           >
-            <span className="truncate">{next.titleEn}</span>
+            <span className="break-words">{next.titleEn}</span>
             <ArrowRight className="h-4 w-4 shrink-0" />
           </button>
         ) : <span />}

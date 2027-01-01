@@ -436,15 +436,15 @@ export const SurahPage: React.FC<SurahPageProps> = ({ surahId }) => {
       )}
 
       {/* Surah Navigation Footer */}
-      <div className="mt-10 flex items-center justify-between gap-3 border-t border-[#E0E6E2] pt-6 dark:border-[#273430]">
+      <div className="mt-10 flex items-stretch justify-between gap-2.5 border-t border-[#E0E6E2] pt-6 sm:gap-3 dark:border-[#273430]">
         {prevSurah ? (
           <button
             type="button"
             onClick={() => navigate({ page: 'surah', surahId: prevSurah.number })}
-            className="inline-flex min-h-[44px] min-w-0 max-w-[48%] items-center gap-2 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3.5 text-left text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC] dark:hover:bg-[#1D2724]"
+            className="inline-flex min-h-[44px] min-w-0 max-w-[49%] items-center gap-2 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3 py-2 text-left text-xs font-medium leading-snug text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC] dark:hover:bg-[#1D2724]"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" />
-            <span className="truncate">{prevSurah.englishName}</span>
+            <span className="break-words">{prevSurah.englishName}</span>
           </button>
         ) : (
           <span />
@@ -454,9 +454,9 @@ export const SurahPage: React.FC<SurahPageProps> = ({ surahId }) => {
           <button
             type="button"
             onClick={() => navigate({ page: 'surah', surahId: nextSurah.number })}
-            className="inline-flex min-h-[44px] min-w-0 max-w-[48%] items-center gap-2 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3.5 text-right text-xs font-medium text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC] dark:hover:bg-[#1D2724]"
+            className="inline-flex min-h-[44px] min-w-0 max-w-[49%] items-center gap-2 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3 py-2 text-right text-xs font-medium leading-snug text-[#17211D] hover:bg-[#F0F3F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#EAF0EC] dark:hover:bg-[#1D2724]"
           >
-            <span className="truncate">{nextSurah.englishName}</span>
+            <span className="break-words">{nextSurah.englishName}</span>
             <ArrowRight className="h-4 w-4 shrink-0" />
           </button>
         ) : (

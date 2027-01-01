@@ -88,7 +88,7 @@ export const LearnQuranIndexPage: React.FC = () => {
                   <h3 className="text-base font-semibold text-[#17211D] group-hover:text-[#1D6A5F] dark:text-[#EAF0EC] dark:group-hover:text-[#55A99B]">
                     {lesson.titleEn}
                   </h3>
-                  <p className="mt-0.5 truncate text-xs text-[#52625B] dark:text-[#9AA9A2]">
+                  <p className="mt-0.5 break-words text-xs leading-snug text-[#52625B] dark:text-[#9AA9A2]">
                     {lesson.subtitleEn}
                   </p>
                 </div>

@@ -38,6 +38,11 @@
   body {
     overflow-x: clip;
     max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, h3, h4, p, li, blockquote, dd, dt {
+    overflow-wrap: break-word;
   }
 
   @media (max-width: 640px) {

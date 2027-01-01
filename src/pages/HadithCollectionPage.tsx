@@ -197,7 +197,7 @@ export const HadithCollectionPage: React.FC<HadithCollectionPageProps> = ({ coll
                     {sec.sectionNumber}
                   </span>
                   <div className="min-w-0">
-                    <p className="line-clamp-2 text-sm font-semibold text-[#17211D] group-hover:text-[#1D6A5F] dark:text-[#EAF0EC] dark:group-hover:text-[#55A99B]">
+                    <p className="break-words text-sm font-semibold leading-snug text-[#17211D] group-hover:text-[#1D6A5F] dark:text-[#EAF0EC] dark:group-hover:text-[#55A99B]">
                       {sec.title}
                     </p>
                     <p className="mt-1 text-xs text-[#52625B] tabular-nums dark:text-[#9AA9A2]">
