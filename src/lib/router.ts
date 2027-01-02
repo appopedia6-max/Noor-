@@ -135,6 +135,30 @@ export function parseRoute(pathname: string): Route {
     return { page: 'tracker' };
   }
 
+  if (parts[0] === 'prayer-times' || parts[0] === 'prayers' || parts[0] === 'timings' || parts[0] === 'namaz-times' || parts[0] === 'adhan') {
+    return { page: 'prayer-times' };
+  }
+
+  if (parts[0] === 'zakat' || parts[0] === 'fitra' || parts[0] === 'charity') {
+    return { page: 'zakat' };
+  }
+
+  if (parts[0] === 'ramadan' || parts[0] === 'calendar' || parts[0] === 'hijri' || parts[0] === 'khatm') {
+    return { page: 'ramadan' };
+  }
+
+  if (parts[0] === 'asma-ul-husna' || parts[0] === 'asma' || parts[0] === '99-names' || parts[0] === 'allah-names') {
+    return { page: 'asma' };
+  }
+
+  if (parts[0] === 'masjid-finder' || parts[0] === 'masjid' || parts[0] === 'mosque' || parts[0] === 'halal') {
+    return { page: 'masjid-finder' };
+  }
+
+  if (parts[0] === 'hajj-umrah' || parts[0] === 'hajj' || parts[0] === 'umrah' || parts[0] === 'tawaf') {
+    return { page: 'hajj-umrah' };
+  }
+
   if (parts[0] === 'names' || parts[0] === 'muslim-names') {
     if (parts.length >= 2) {
       return { page: 'name-detail', slug: decodeURIComponent(parts[1]).toLowerCase() };
@@ -248,6 +272,18 @@ export function routeToPath(route: Route): string {
       return `/namaz/${encodeURIComponent(route.slug)}`;
     case 'tracker':
       return '/tracker';
+    case 'prayer-times':
+      return '/prayer-times';
+    case 'zakat':
+      return '/zakat';
+    case 'ramadan':
+      return '/ramadan';
+    case 'asma':
+      return '/asma-ul-husna';
+    case 'masjid-finder':
+      return '/masjid-finder';
+    case 'hajj-umrah':
+      return '/hajj-umrah';
     case 'names':
       return '/names';
     case 'name-detail':

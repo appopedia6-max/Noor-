@@ -1,42 +1,51 @@
 import React from 'react';
 import { BookOpen, CheckSquare, Home, Menu, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useLanguage } from '../context/LanguageContext';
 import type { Route } from '../types';
 
 interface MobileBottomNavProps {
   onOpenMore: () => void;
 }
 
-const TABS: {
-  label: string;
-  route: Route;
-  match: string[];
-  icon: React.FC<{ className?: string; strokeWidth?: number }>;
-}[] = [
-  { label: 'Home', route: { page: 'home' }, match: ['home'], icon: Home },
-  {
-    label: 'Quran',
-    route: { page: 'quran' },
-    match: ['quran', 'surah', 'ayah', 'tafseer'],
-    icon: BookOpen,
-  },
-  {
-    label: 'Tracker',
-    route: { page: 'tracker' },
-    match: ['tracker'],
-    icon: CheckSquare,
-  },
-  {
-    label: 'Ask AI',
-    route: { page: 'youtube-ai' },
-    match: ['youtube-ai'],
-    icon: Sparkles,
-  },
-];
-
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onOpenMore }) => {
   const { route, navigate } = useApp();
+  const { t } = useLanguage();
+
+  const TABS: {
+    label: string;
+    route: Route;
+    match: string[];
+    icon: React.FC<{ className?: string; strokeWidth?: number }>;
+  }[] = [
+    { label: t.navHome, route: { page: 'home' }, match: ['home'], icon: Home },
+    {
+      label: t.navQuran,
+      route: { page: 'quran' },
+      match: ['quran', 'surah', 'ayah', 'tafseer'],
+      icon: BookOpen,
+    },
+    {
+      label: t.navTracker,
+      route: { page: 'tracker' },
+      match: ['tracker'],
+      icon: CheckSquare,
+    },
+    {
+      label: t.navAskAI,
+      route: { page: 'youtube-ai' },
+      match: ['youtube-ai'],
+      icon: Sparkles,
+    },
+  ];
+
   const moreActive = [
+    'prayer-times',
+    'zakat',
+    'ramadan',
+    'asma',
+    'masjid-finder',
+    'hajj-umrah',
     'hadith',
     'hadith-collection',
     'hadith-section',
@@ -81,12 +90,12 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onOpenMore }) 
           const Icon = tab.icon;
           return (
             <button
-              key={tab.label}
+              key={tab.route.page}
               type="button"
               onClick={() => navigate(tab.route)}
               className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors cursor-pointer ${
                 active
-                  ? 'text-[#1D6A5F] dark:text-[#6CC0B1]'
+                  ? 'text-[#0F766E] dark:text-[#5EEAD4]'
                   : 'text-[#52625B] hover:text-[#17211D] dark:text-[#9AA9A2] dark:hover:text-[#EAF0EC]'
               }`}
             >
@@ -100,12 +109,12 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onOpenMore }) 
           onClick={onOpenMore}
           className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors cursor-pointer ${
             moreActive
-              ? 'text-[#1D6A5F] dark:text-[#6CC0B1]'
+              ? 'text-[#0F766E] dark:text-[#5EEAD4]'
               : 'text-[#52625B] hover:text-[#17211D] dark:text-[#9AA9A2] dark:hover:text-[#EAF0EC]'
           }`}
         >
           <Menu className="h-[18px] w-[18px]" strokeWidth={moreActive ? 2.1 : 1.7} />
-          <span className="leading-none whitespace-nowrap">More</span>
+          <span className="leading-none whitespace-nowrap">{t.navMore}</span>
         </button>
       </div>
     </nav>

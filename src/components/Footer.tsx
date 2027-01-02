@@ -50,31 +50,36 @@ export const Footer: React.FC = () => {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
             <div>
-              <h3 className="text-xs font-semibold text-[#17211D] dark:text-[#EAF0EC]">AI &amp; Science</h3>
+              <h3 className="text-xs font-semibold text-[#17211D] dark:text-[#EAF0EC]">World Essentials</h3>
               <ul className="mt-3 space-y-2.5 text-sm text-[#52625B] dark:text-[#9AA9A2]">
                 <li>
-                  <button type="button" onClick={() => navigate({ page: 'youtube-ai' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
-                    Ask Noor AI
+                  <button type="button" onClick={() => navigate({ page: 'prayer-times' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
+                    Prayer Times
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate({ page: 'tracker' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
-                    Ibadat Tracker
+                  <button type="button" onClick={() => navigate({ page: 'zakat' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
+                    Zakat &amp; Fitra
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate({ page: 'articles' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
-                    Daily Articles
+                  <button type="button" onClick={() => navigate({ page: 'ramadan' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
+                    Ramadan &amp; Hijri
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate({ page: 'history' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
-                    History &amp; Prophets
+                  <button type="button" onClick={() => navigate({ page: 'asma' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
+                    99 Names of Allah
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate({ page: 'cinema', surahId: 1 })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
-                    Surah Video Mode
+                  <button type="button" onClick={() => navigate({ page: 'masjid-finder' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
+                    Masjid &amp; Halal
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onClick={() => navigate({ page: 'hajj-umrah' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
+                    Hajj &amp; Umrah
                   </button>
                 </li>
               </ul>
@@ -120,13 +125,28 @@ export const Footer: React.FC = () => {
               <h3 className="text-xs font-semibold text-[#17211D] dark:text-[#EAF0EC]">More &amp; Saved</h3>
               <ul className="mt-3 space-y-2.5 text-sm text-[#52625B] dark:text-[#9AA9A2]">
                 <li>
-                  <button type="button" onClick={() => navigate({ page: 'names' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
-                    Muslim Names
+                  <button type="button" onClick={() => navigate({ page: 'youtube-ai' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
+                    Ask Noor AI
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate({ page: 'eids' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
-                    Eids &amp; Days
+                  <button type="button" onClick={() => navigate({ page: 'tracker' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
+                    Ibadat Tracker
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onClick={() => navigate({ page: 'history' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
+                    History &amp; Prophets
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onClick={() => navigate({ page: 'articles' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
+                    Daily Articles
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onClick={() => navigate({ page: 'names' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
+                    Muslim Names
                   </button>
                 </li>
                 <li>

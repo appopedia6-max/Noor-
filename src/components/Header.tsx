@@ -1,47 +1,49 @@
 import React from 'react';
 import { Menu, Search } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useLanguage } from '../context/LanguageContext';
 import type { Route } from '../types';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 interface HeaderProps {
   onOpenMobileMenu: () => void;
 }
 
-const NAV_ITEMS: { label: string; href: string; route: Route; match: string[] }[] = [
-  { label: 'Home', href: '/', route: { page: 'home' }, match: ['home'] },
-  {
-    label: 'Quran',
-    href: '/quran',
-    route: { page: 'quran' },
-    match: ['quran', 'surah', 'ayah', 'tafseer'],
-  },
-  {
-    label: 'Hadith',
-    href: '/hadith',
-    route: { page: 'hadith' },
-    match: ['hadith', 'hadith-collection', 'hadith-section', 'hadith-number', 'hadith-detail'],
-  },
-  {
-    label: 'Tracker',
-    href: '/tracker',
-    route: { page: 'tracker' },
-    match: ['tracker'],
-  },
-  {
-    label: 'Ask AI',
-    href: '/ask-ai',
-    route: { page: 'youtube-ai' },
-    match: ['youtube-ai'],
-  },
-];
-
 export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
   const { route, navigate, setSearchOpen } = useApp();
+  const { t } = useLanguage();
+
+  const NAV_ITEMS: { label: string; href: string; route: Route; match: string[] }[] = [
+    { label: t.navHome, href: '/', route: { page: 'home' }, match: ['home'] },
+    {
+      label: t.navQuran,
+      href: '/quran',
+      route: { page: 'quran' },
+      match: ['quran', 'surah', 'ayah', 'tafseer'],
+    },
+    {
+      label: t.navHadith,
+      href: '/hadith',
+      route: { page: 'hadith' },
+      match: ['hadith', 'hadith-collection', 'hadith-section', 'hadith-number', 'hadith-detail'],
+    },
+    {
+      label: t.navTracker,
+      href: '/tracker',
+      route: { page: 'tracker' },
+      match: ['tracker'],
+    },
+    {
+      label: t.navAskAI,
+      href: '/ask-ai',
+      route: { page: 'youtube-ai' },
+      match: ['youtube-ai'],
+    },
+  ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E2E7E3]/90 bg-[#FAF9F6]/92 backdrop-blur-md dark:border-[#1E2A26] dark:bg-[#0D1311]/92">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 md:h-16">
-        {/* Zone 1: Single text element wordmark */}
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:gap-8 sm:px-6 md:h-16">
         <a
           href="/"
           onClick={(e) => {
@@ -53,7 +55,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
           Noor
         </a>
 
-        {/* Zone 2: 5 concise single-line text nav links (Desktop) */}
         <nav
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#52625B] dark:text-[#9AA9A2]"
@@ -62,7 +63,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             const active = item.match.includes(route.page);
             return (
               <a
-                key={item.label}
+                key={item.href}
                 href={item.href}
                 onClick={(e) => {
                   e.preventDefault();
@@ -83,16 +84,16 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
           })}
         </nav>
 
-        {/* Zone 3: 1 primary action (Desktop) / Compact icons (Mobile) */}
         <div className="flex items-center gap-2 shrink-0">
+          <LanguageSwitcher compact />
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-label="Search Noor"
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#0F766E] to-[#0D9488] px-3.5 py-2 text-xs font-semibold text-white shadow-sm shadow-teal-700/20 transition-all hover:brightness-110 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#0F766E] to-[#0D9488] px-3 py-2 text-xs font-semibold text-white shadow-sm shadow-teal-700/20 transition-all hover:brightness-110 whitespace-nowrap shrink-0 cursor-pointer sm:px-3.5"
           >
             <Search className="h-3.5 w-3.5" strokeWidth={2.2} />
-            <span>Search</span>
+            <span className="hidden sm:inline">{t.search}</span>
           </button>
           <button
             type="button"

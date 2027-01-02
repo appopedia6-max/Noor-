@@ -66,10 +66,11 @@ export default async function handler(req: any, res: any) {
     return;
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
     res.status(503).json({
-      error: 'GEMINI_API_KEY is not configured on Vercel yet. Add it in Vercel Project Settings → Environment Variables.',
+      error:
+        'GEMINI_API_KEY is missing on Vercel. Add GEMINI_API_KEY in Vercel Project Settings → Environment Variables, then Redeploy the project.',
     });
     return;
   }
@@ -192,9 +193,12 @@ Deliver all 9 sections thoroughly with timestamps, voiceover text, B-roll/visual
       } catch (streamErr) {
         if (!clientClosed) {
           const raw = streamErr instanceof Error ? streamErr.message : String(streamErr);
-          const msg = raw.includes('RESOURCE_EXHAUSTED') || raw.includes('429')
-            ? 'AI quota limit reached right now. Please wait a moment and try again.'
-            : raw.slice(0, 260) || 'Unable to generate reply right now.';
+          const msg =
+            raw.includes('API_KEY_INVALID') || raw.includes('PERMISSION_DENIED') || raw.includes('403')
+              ? 'GEMINI_API_KEY on Vercel is invalid or lacks permission. Please verify it in Vercel Project Settings → Environment Variables and Redeploy.'
+              : raw.includes('RESOURCE_EXHAUSTED') || raw.includes('429')
+                ? 'AI quota limit reached right now. Please wait a moment and try again.'
+                : raw.slice(0, 260) || 'Unable to generate reply right now.';
           res.write(`data: ${JSON.stringify({ error: msg })}\n\n`);
           res.end();
         }
@@ -220,6 +224,12 @@ Deliver all 9 sections thoroughly with timestamps, voiceover text, B-roll/visual
     if (res.headersSent) {
       res.write(`data: ${JSON.stringify({ error: raw.slice(0, 260) || 'Unable to generate reply.' })}\n\n`);
       res.end();
+      return;
+    }
+    if (raw.includes('API_KEY_INVALID') || raw.includes('PERMISSION_DENIED') || raw.includes('403')) {
+      res.status(403).json({
+        error: 'GEMINI_API_KEY on Vercel is invalid or lacks permission. Please verify it in Vercel Project Settings → Environment Variables and Redeploy.',
+      });
       return;
     }
     if (raw.includes('RESOURCE_EXHAUSTED') || raw.includes('429')) {

@@ -15,6 +15,7 @@ import { SplashAnimation } from './components/SplashAnimation';
 import { AppProvider, useApp } from './context/AppContext';
 import { AudioProvider, useAudio } from './context/AudioContext';
 import { BookmarksProvider } from './context/BookmarksContext';
+import { LanguageProvider } from './context/LanguageContext';
 import { useSEO } from './hooks/useSEO';
 import { ArticleDetailPage, ArticlesIndexPage } from './pages/ArticlesPage';
 import { AyahPage } from './pages/AyahPage';
@@ -34,6 +35,24 @@ import { HomePage } from './pages/HomePage';
 import { KalmaDetailPage, KalmasIndexPage } from './pages/KalmasPage';
 const IbadatTrackerPage = lazy(() =>
   import('./pages/IbadatTrackerPage').then((m) => ({ default: m.IbadatTrackerPage }))
+);
+const PrayerTimesPage = lazy(() =>
+  import('./pages/PrayerTimesPage').then((m) => ({ default: m.PrayerTimesPage }))
+);
+const ZakatPage = lazy(() =>
+  import('./pages/ZakatPage').then((m) => ({ default: m.ZakatPage }))
+);
+const RamadanCalendarPage = lazy(() =>
+  import('./pages/RamadanCalendarPage').then((m) => ({ default: m.RamadanCalendarPage }))
+);
+const AsmaUlHusnaPage = lazy(() =>
+  import('./pages/AsmaUlHusnaPage').then((m) => ({ default: m.AsmaUlHusnaPage }))
+);
+const MasjidFinderPage = lazy(() =>
+  import('./pages/MasjidFinderPage').then((m) => ({ default: m.MasjidFinderPage }))
+);
+const HajjUmrahPage = lazy(() =>
+  import('./pages/HajjUmrahPage').then((m) => ({ default: m.HajjUmrahPage }))
 );
 import { NameDetailPage, NamesIndexPage } from './pages/NamesPage';
 import { NamazDetailPage, NamazIndexPage, NamazMethodPage } from './pages/NamazPage';
@@ -134,6 +153,42 @@ const AppShell: React.FC = () => {
             <IbadatTrackerPage />
           </Suspense>
         );
+      case 'prayer-times':
+        return (
+          <Suspense fallback={<div className="flex min-h-[60vh] items-center justify-center text-sm text-[#52625B]">Loading Prayer Times…</div>}>
+            <PrayerTimesPage />
+          </Suspense>
+        );
+      case 'zakat':
+        return (
+          <Suspense fallback={<div className="flex min-h-[60vh] items-center justify-center text-sm text-[#52625B]">Loading Zakat Calculator…</div>}>
+            <ZakatPage />
+          </Suspense>
+        );
+      case 'ramadan':
+        return (
+          <Suspense fallback={<div className="flex min-h-[60vh] items-center justify-center text-sm text-[#52625B]">Loading Calendar…</div>}>
+            <RamadanCalendarPage />
+          </Suspense>
+        );
+      case 'asma':
+        return (
+          <Suspense fallback={<div className="flex min-h-[60vh] items-center justify-center text-sm text-[#52625B]">Loading 99 Names…</div>}>
+            <AsmaUlHusnaPage />
+          </Suspense>
+        );
+      case 'masjid-finder':
+        return (
+          <Suspense fallback={<div className="flex min-h-[60vh] items-center justify-center text-sm text-[#52625B]">Loading Masjid Finder…</div>}>
+            <MasjidFinderPage />
+          </Suspense>
+        );
+      case 'hajj-umrah':
+        return (
+          <Suspense fallback={<div className="flex min-h-[60vh] items-center justify-center text-sm text-[#52625B]">Loading Hajj &amp; Umrah Guide…</div>}>
+            <HajjUmrahPage />
+          </Suspense>
+        );
       case 'names':
         return <NamesIndexPage />;
       case 'name-detail':
@@ -190,12 +245,14 @@ const AppShell: React.FC = () => {
 
 export default function App() {
   return (
-    <AppProvider>
-      <BookmarksProvider>
-        <AudioProvider>
-          <AppShell />
-        </AudioProvider>
-      </BookmarksProvider>
-    </AppProvider>
+    <LanguageProvider>
+      <AppProvider>
+        <BookmarksProvider>
+          <AudioProvider>
+            <AppShell />
+          </AudioProvider>
+        </BookmarksProvider>
+      </AppProvider>
+    </LanguageProvider>
   );
 }

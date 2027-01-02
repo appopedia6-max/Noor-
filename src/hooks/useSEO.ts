@@ -227,6 +227,42 @@ function getPageMeta(route: Route): PageMeta {
         description:
           'Track your 5 daily prayers, Quran reading goal, morning/evening Azkar, Tasbeeh, and custom Islamic habits with streaks and 7-day history.',
       };
+    case 'prayer-times':
+      return {
+        title: 'Live Prayer Times Worldwide — Asia, Europe & Global | Noor',
+        description:
+          'Accurate city-wise Fajr, Dhuhr, Asr, Maghrib, and Isha timings worldwide with countdown timer, Hanafi/Shafi options, and major calculation methods.',
+      };
+    case 'zakat':
+      return {
+        title: 'Zakat & Fitra Calculator — PKR, INR, EUR, GBP, USD | Noor',
+        description:
+          'Calculate annual Zakat (2.5%) and Fitra accurately with Gold/Silver Nisab and multi-currency support for Asia, Europe, and worldwide.',
+      };
+    case 'ramadan':
+      return {
+        title: 'Ramadan & Hijri Calendar — Khatm-e-Quran & Sunnah Fasts | Noor',
+        description:
+          'Hijri calendar with moon-sighting adjustment, Ramadan countdown, Monday/Thursday & Ayyam-e-Beed fasting reminders, Sehri/Iftar duas, and 30-Juz plan.',
+      };
+    case 'asma':
+      return {
+        title: '99 Names of Allah (Asma-ul-Husna) — Meanings & Audio | Noor',
+        description:
+          'Read, search, listen, and reflect on all 99 beautiful Names of Allah with Arabic calligraphy, transliteration, English & Urdu meanings.',
+      };
+    case 'masjid-finder':
+      return {
+        title: 'Nearby Masjid & Halal Food Finder Worldwide | Noor',
+        description:
+          'Discover nearby mosques and halal restaurants across Asia, Europe, and worldwide with instant distance sorting and map directions.',
+      };
+    case 'hajj-umrah':
+      return {
+        title: 'Hajj & Umrah Step-by-Step Guide & Tawaf Counter | Noor',
+        description:
+          'Complete Umrah and 5-day Hajj guide with Ihram checklist, interactive 7-round Tawaf & Sa’i counter, and authentic duas.',
+      };
     case 'names':
       return {
         title: '563 Muslim Baby Names — Boy & Girl Meanings | Noor',

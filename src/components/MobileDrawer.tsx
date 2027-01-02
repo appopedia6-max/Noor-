@@ -2,14 +2,18 @@ import React from 'react';
 import {
   Bookmark,
   BookOpen,
+  CalendarDays,
   CalendarHeart,
   CheckSquare,
   Clapperboard,
   Clock,
+  Coins,
   Compass,
   FileText,
   Heart,
+  Landmark,
   Layers,
+  MapPin,
   Moon,
   Repeat,
   ShieldCheck,
@@ -47,6 +51,17 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
   if (!open) return null;
 
   const sections: DrawerSection[] = [
+    {
+      title: 'World Essentials',
+      items: [
+        { label: 'Prayer Times', meta: 'Exact Location', route: { page: 'prayer-times' }, icon: Clock, iconBg: 'bg-gradient-to-br from-teal-500 to-blue-700 text-white' },
+        { label: 'Zakat & Fitra', meta: '11 Currencies', route: { page: 'zakat' }, icon: Coins, iconBg: 'bg-gradient-to-br from-amber-500 to-orange-700 text-white' },
+        { label: 'Ramadan & Hijri', meta: '30-Juz Plan', route: { page: 'ramadan' }, icon: CalendarDays, iconBg: 'bg-gradient-to-br from-violet-500 to-indigo-700 text-white' },
+        { label: '99 Names of Allah', meta: 'Asma-ul-Husna', route: { page: 'asma' }, icon: Sparkles, iconBg: 'bg-gradient-to-br from-emerald-600 to-amber-600 text-white' },
+        { label: 'Masjid & Halal', meta: 'Nearby Maps', route: { page: 'masjid-finder' }, icon: MapPin, iconBg: 'bg-gradient-to-br from-sky-500 to-blue-700 text-white' },
+        { label: 'Hajj & Umrah', meta: 'Tawaf Counter', route: { page: 'hajj-umrah' }, icon: Landmark, iconBg: 'bg-gradient-to-br from-stone-600 to-amber-800 text-white' },
+      ],
+    },
     {
       title: 'AI & Tools',
       items: [

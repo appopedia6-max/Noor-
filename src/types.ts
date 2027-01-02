@@ -30,6 +30,12 @@ export type Route =
   | { page: 'namaz-recitations' }
   | { page: 'namaz-detail'; slug: string }
   | { page: 'tracker' }
+  | { page: 'prayer-times' }
+  | { page: 'zakat' }
+  | { page: 'ramadan' }
+  | { page: 'asma' }
+  | { page: 'masjid-finder' }
+  | { page: 'hajj-umrah' }
   | { page: 'names' }
   | { page: 'name-detail'; slug: string }
   | { page: 'eids' }
