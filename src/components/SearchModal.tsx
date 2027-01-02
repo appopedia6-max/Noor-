@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, CalendarHeart, Clock, Compass, FileText, GraduationCap, Heart, Layers, Search, ShieldCheck, Sparkles, Users, X } from 'lucide-react';
+import { ArrowRight, BookOpen, CalendarHeart, CheckSquare, Clock, Compass, FileText, Heart, Layers, Search, ShieldCheck, Sparkles, Users, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { ARTICLES_DATA } from '../data/articlesData';
 import { BUNDLED_SURAHS, FEATURED_AYAHS } from '../data/bundledQuran';
@@ -10,7 +10,6 @@ import { HADITH_DATA } from '../data/hadithData';
 import { HISTORY_DATA } from '../data/historyData';
 import { HISTORY_KEYS } from '../data/historyKeys';
 import { KALMAS_DATA } from '../data/kalmasData';
-import { LEARN_LESSONS } from '../data/learnQuranData';
 import { ALL_MUSLIM_NAMES } from '../data/muslimNamesData';
 import { PRAYERS_DATA } from '../data/namazData';
 import { NAMAZ_RECITATIONS } from '../data/namazRecitationsData';
@@ -19,7 +18,7 @@ import { getSurahMeta, SURAHS } from '../data/surahs';
 import { HADITH_BOOKS } from '../lib/hadithService';
 import type { Route } from '../types';
 
-type FilterTab = 'all' | 'quran' | 'hadith' | 'articles' | 'history' | 'duas' | 'durood' | 'kalma' | 'namaz' | 'learn' | 'names' | 'eids';
+type FilterTab = 'all' | 'quran' | 'hadith' | 'articles' | 'history' | 'duas' | 'durood' | 'kalma' | 'namaz' | 'names' | 'eids' | 'tracker' | 'ai';
 
 interface SearchResult {
   key: string;
@@ -138,11 +137,18 @@ export const SearchModal: React.FC = () => {
           route: { page: 'namaz' },
         },
         {
-          key: 'l-alpha',
-          category: 'learn',
-          title: 'Learn Quran (A–Z) & Surah Structure',
-          subtitle: '29 letters with audio, Tajweed & Waqf marks',
-          route: { page: 'learn-quran' },
+          key: 't-ibadat',
+          category: 'tracker',
+          title: 'Daily Ibadat Tracker',
+          subtitle: '5 Namaz, Quran pages, Azkar & streak tracker',
+          route: { page: 'tracker' },
+        },
+        {
+          key: 'ai-ask',
+          category: 'ai',
+          title: 'Ask Noor AI',
+          subtitle: 'Chat for Islamic & scientific answers',
+          route: { page: 'youtube-ai' },
         }
       );
       return tab === 'all' ? list : list.filter((r) => r.category === tab);
@@ -430,30 +436,6 @@ export const SearchModal: React.FC = () => {
       }
     }
 
-    // Learn Quran Lessons
-    if (tab === 'all' || tab === 'learn') {
-      for (const l of LEARN_LESSONS) {
-        if (
-          l.titleEn.toLowerCase().includes(q) ||
-          l.titleUr.includes(q) ||
-          l.subtitleEn.toLowerCase().includes(q) ||
-          l.slug.includes(q) ||
-          q.includes('qaida') ||
-          q.includes('tajweed') ||
-          q.includes('learn') ||
-          q.includes('structure')
-        ) {
-          list.push({
-            key: `learn-${l.slug}`,
-            category: 'learn',
-            title: l.titleEn,
-            subtitle: `${l.titleUr} · Lesson ${l.order}`,
-            route: { page: 'learn-lesson', slug: l.slug },
-          });
-        }
-      }
-    }
-
     // Namaz Recitations
     if (tab === 'all' || tab === 'namaz') {
       for (const r of NAMAZ_RECITATIONS) {
@@ -550,27 +532,29 @@ export const SearchModal: React.FC = () => {
   const iconFor = (cat: SearchResult['category']) => {
     switch (cat) {
       case 'quran':
-        return <BookOpen className="h-4 w-4 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.8} />;
+        return <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"><BookOpen className="h-3.5 w-3.5" strokeWidth={2} /></span>;
       case 'hadith':
-        return <Compass className="h-4 w-4 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.8} />;
+        return <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300"><Compass className="h-3.5 w-3.5" strokeWidth={2} /></span>;
       case 'history':
-        return <Clock className="h-4 w-4 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.8} />;
+        return <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-orange-100 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300"><Clock className="h-3.5 w-3.5" strokeWidth={2} /></span>;
       case 'duas':
-        return <Heart className="h-4 w-4 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.8} />;
+        return <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"><Heart className="h-3.5 w-3.5" strokeWidth={2} /></span>;
       case 'durood':
-        return <Sparkles className="h-4 w-4 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.8} />;
+        return <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-100 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300"><Sparkles className="h-3.5 w-3.5" strokeWidth={2} /></span>;
       case 'kalma':
-        return <ShieldCheck className="h-4 w-4 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.8} />;
+        return <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300"><ShieldCheck className="h-3.5 w-3.5" strokeWidth={2} /></span>;
       case 'namaz':
-        return <Layers className="h-4 w-4 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.8} />;
-      case 'learn':
-        return <GraduationCap className="h-4 w-4 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.8} />;
+        return <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300"><Layers className="h-3.5 w-3.5" strokeWidth={2} /></span>;
       case 'names':
-        return <Users className="h-4 w-4 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.8} />;
+        return <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-pink-100 text-pink-700 dark:bg-pink-950/60 dark:text-pink-300"><Users className="h-3.5 w-3.5" strokeWidth={2} /></span>;
       case 'articles':
-        return <FileText className="h-4 w-4 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.8} />;
+        return <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-100 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300"><FileText className="h-3.5 w-3.5" strokeWidth={2} /></span>;
       case 'eids':
-        return <CalendarHeart className="h-4 w-4 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.8} />;
+        return <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-yellow-100 text-yellow-700 dark:bg-yellow-950/60 dark:text-yellow-300"><CalendarHeart className="h-3.5 w-3.5" strokeWidth={2} /></span>;
+      case 'tracker':
+        return <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-100 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300"><CheckSquare className="h-3.5 w-3.5" strokeWidth={2} /></span>;
+      case 'ai':
+        return <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-teal-600 to-amber-600 text-white"><Sparkles className="h-3.5 w-3.5" strokeWidth={2} /></span>;
     }
   };
 
@@ -584,7 +568,6 @@ export const SearchModal: React.FC = () => {
     { id: 'durood', label: 'Durood' },
     { id: 'kalma', label: 'Kalmas' },
     { id: 'namaz', label: 'Namaz' },
-    { id: 'learn', label: 'Learn' },
     { id: 'names', label: 'Names' },
     { id: 'eids', label: 'Eids' },
   ];
@@ -656,7 +639,7 @@ export const SearchModal: React.FC = () => {
                     // ignore
                   }
                   window.dispatchEvent(new CustomEvent('noor:ask-ai', { detail: query.trim() }));
-                  navigate({ page: 'home' });
+                  navigate({ page: 'youtube-ai' });
                   setSearchOpen(false);
                 }}
                 className="flex w-full items-center justify-between gap-4 bg-[#EEF5F2] px-4 py-3 text-left transition-colors hover:bg-[#E1ECE7] cursor-pointer dark:bg-[#15241F] dark:hover:bg-[#1B2E28]"

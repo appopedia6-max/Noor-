@@ -8,12 +8,12 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS: { label: string; href: string; route: Route; match: string[] }[] = [
-  { label: 'Ask AI', href: '/', route: { page: 'home' }, match: ['home', 'youtube-ai'] },
+  { label: 'Home', href: '/', route: { page: 'home' }, match: ['home'] },
   {
     label: 'Quran',
     href: '/quran',
     route: { page: 'quran' },
-    match: ['quran', 'surah', 'ayah', 'tafseer', 'learn-quran', 'learn-lesson'],
+    match: ['quran', 'surah', 'ayah', 'tafseer'],
   },
   {
     label: 'Hadith',
@@ -22,16 +22,16 @@ const NAV_ITEMS: { label: string; href: string; route: Route; match: string[] }[
     match: ['hadith', 'hadith-collection', 'hadith-section', 'hadith-number', 'hadith-detail'],
   },
   {
-    label: 'Studio',
-    href: '/studio',
-    route: { page: 'studio' },
-    match: ['studio'],
+    label: 'Tracker',
+    href: '/tracker',
+    route: { page: 'tracker' },
+    match: ['tracker'],
   },
   {
-    label: 'Articles',
-    href: '/articles',
-    route: { page: 'articles' },
-    match: ['articles', 'article-detail'],
+    label: 'Ask AI',
+    href: '/ask-ai',
+    route: { page: 'youtube-ai' },
+    match: ['youtube-ai'],
   },
 ];
 
@@ -39,17 +39,16 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
   const { route, navigate, setSearchOpen } = useApp();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E2E7E3] bg-[#FAF9F6]/92 backdrop-blur-md dark:border-[#1E2A26] dark:bg-[#0D1311]/92">
+    <header className="sticky top-0 z-40 border-b border-[#E2E7E3]/90 bg-[#FAF9F6]/92 backdrop-blur-md dark:border-[#1E2A26] dark:bg-[#0D1311]/92">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 md:h-16">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="/"
           onClick={(e) => {
             e.preventDefault();
-            window.dispatchEvent(new CustomEvent('noor:new-chat'));
             navigate({ page: 'home' });
           }}
-          className="font-wordmark text-[1.85rem] font-semibold text-[#17211D] transition-opacity hover:opacity-80 whitespace-nowrap shrink-0 dark:text-[#EAF0EC]"
+          className="font-wordmark text-[1.85rem] font-semibold bg-gradient-to-r from-[#0F766E] to-[#1D4ED8] bg-clip-text text-transparent transition-opacity hover:opacity-80 whitespace-nowrap shrink-0 dark:from-[#5EEAD4] dark:to-[#93C5FD]"
         >
           Noor
         </a>
@@ -67,20 +66,17 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
                 href={item.href}
                 onClick={(e) => {
                   e.preventDefault();
-                  if (item.route.page === 'home') {
-                    window.dispatchEvent(new CustomEvent('noor:new-chat'));
-                  }
                   navigate(item.route);
                 }}
                 className={`relative py-1 transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'text-[#1D6A5F] dark:text-[#6CC0B1]'
+                    ? 'text-[#0F766E] font-semibold dark:text-[#5EEAD4]'
                     : 'hover:text-[#17211D] dark:hover:text-[#EAF0EC]'
                 }`}
               >
                 {item.label}
                 {active && (
-                  <span className="absolute inset-x-0 -bottom-[1px] h-[1.5px] bg-[#1D6A5F] dark:bg-[#6CC0B1]" />
+                  <span className="absolute inset-x-0 -bottom-[1px] h-[2px] rounded-full bg-gradient-to-r from-[#0F766E] to-[#1D4ED8] dark:from-[#5EEAD4] dark:to-[#93C5FD]" />
                 )}
               </a>
             );
@@ -93,16 +89,16 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-label="Search Noor"
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#1D6A5F] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#155249] whitespace-nowrap shrink-0 dark:bg-[#2A7F72] dark:hover:bg-[#349284] cursor-pointer"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#0F766E] to-[#0D9488] px-3.5 py-2 text-xs font-semibold text-white shadow-sm shadow-teal-700/20 transition-all hover:brightness-110 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <Search className="h-3.5 w-3.5" strokeWidth={2} />
+            <Search className="h-3.5 w-3.5" strokeWidth={2.2} />
             <span>Search</span>
           </button>
           <button
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="Open menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#DCE3DE] text-[#17211D] transition-colors hover:bg-[#EEF2EF] md:hidden dark:border-[#24322D] dark:text-[#EAF0EC] dark:hover:bg-[#192320]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#DCE3DE] text-[#17211D] transition-colors hover:bg-[#EEF2EF] md:hidden cursor-pointer dark:border-[#24322D] dark:text-[#EAF0EC] dark:hover:bg-[#192320]"
           >
             <Menu className="h-5 w-5" strokeWidth={1.8} />
           </button>

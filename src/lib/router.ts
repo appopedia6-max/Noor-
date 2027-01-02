@@ -131,11 +131,8 @@ export function parseRoute(pathname: string): Route {
     return { page: 'namaz' };
   }
 
-  if (parts[0] === 'learn-quran' || parts[0] === 'qaida') {
-    if (parts.length >= 2) {
-      return { page: 'learn-lesson', slug: decodeURIComponent(parts[1]).toLowerCase() };
-    }
-    return { page: 'learn-quran' };
+  if (parts[0] === 'tracker' || parts[0] === 'ibadat' || parts[0] === 'habits') {
+    return { page: 'tracker' };
   }
 
   if (parts[0] === 'names' || parts[0] === 'muslim-names') {
@@ -166,7 +163,14 @@ export function parseRoute(pathname: string): Route {
     return { page: 'articles' };
   }
 
-  if (parts[0] === 'youtube-ai' || parts[0] === 'yt-ai' || parts[0] === 'script-ai') {
+  if (
+    parts[0] === 'youtube-ai' ||
+    parts[0] === 'yt-ai' ||
+    parts[0] === 'script-ai' ||
+    parts[0] === 'ask-ai' ||
+    parts[0] === 'ai' ||
+    parts[0] === 'chat'
+  ) {
     return { page: 'youtube-ai' };
   }
 
@@ -178,9 +182,6 @@ export function parseRoute(pathname: string): Route {
     return { page: 'cinema', surahId: 1 };
   }
 
-  if (parts[0] === 'studio' || parts[0] === '3d-studio' || parts[0] === 'tools' || parts[0] === 'islamic-tools') {
-    return { page: 'studio' };
-  }
   if (parts[0] === 'bookmarks') return { page: 'bookmarks' };
   if (parts[0] === 'offline') return { page: 'offline' };
 
@@ -245,10 +246,8 @@ export function routeToPath(route: Route): string {
       return '/namaz/recitations';
     case 'namaz-detail':
       return `/namaz/${encodeURIComponent(route.slug)}`;
-    case 'learn-quran':
-      return '/learn-quran';
-    case 'learn-lesson':
-      return `/learn-quran/${encodeURIComponent(route.slug)}`;
+    case 'tracker':
+      return '/tracker';
     case 'names':
       return '/names';
     case 'name-detail':
@@ -267,8 +266,6 @@ export function routeToPath(route: Route): string {
       return '/youtube-ai';
     case 'cinema':
       return `/cinema/${route.surahId}`;
-    case 'studio':
-      return '/studio';
     case 'bookmarks':
       return '/bookmarks';
     case 'offline':

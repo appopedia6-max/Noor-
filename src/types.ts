@@ -29,8 +29,7 @@ export type Route =
   | { page: 'namaz-method' }
   | { page: 'namaz-recitations' }
   | { page: 'namaz-detail'; slug: string }
-  | { page: 'learn-quran' }
-  | { page: 'learn-lesson'; slug: string }
+  | { page: 'tracker' }
   | { page: 'names' }
   | { page: 'name-detail'; slug: string }
   | { page: 'eids' }
@@ -40,7 +39,6 @@ export type Route =
   | { page: 'article-detail'; slug: string; lang: 'en' | 'ur' }
   | { page: 'youtube-ai' }
   | { page: 'cinema'; surahId: number }
-  | { page: 'studio' }
   | { page: 'bookmarks' }
   | { page: 'offline' };
 

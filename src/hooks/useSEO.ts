@@ -4,7 +4,6 @@ import { DUROOD_DATA } from '../data/duroodData';
 import { EIDS_DATA } from '../data/eidsData';
 import { HISTORY_DATA } from '../data/historyData';
 import { KALMAS_DATA } from '../data/kalmasData';
-import { LEARN_LESSONS } from '../data/learnQuranData';
 import { ALL_MUSLIM_NAMES } from '../data/muslimNamesData';
 import { PRAYERS_DATA } from '../data/namazData';
 import { EXTRA_PROPHETS_DATA } from '../data/extraProphetsData';
@@ -39,12 +38,6 @@ function getPageMeta(route: Route): PageMeta {
       return {
         title: DEFAULT_TITLE,
         description: DEFAULT_DESCRIPTION,
-      };
-    case 'studio':
-      return {
-        title: '3D Ayat Studio — PicsArt-Style Islamic Photo & Animation Maker | Noor',
-        description:
-          'Create 3D Islamic Ayat pictures and animated videos with custom Quran verses from all 114 Surahs, HD backgrounds, photo filters, 3D extrusion, fonts, ornaments, and MS Word-style animations.',
       };
     case 'quran':
       return {
@@ -228,21 +221,12 @@ function getPageMeta(route: Route): PageMeta {
           : 'Learn how to perform daily and special Islamic prayers step by step on Noor.',
       };
     }
-    case 'learn-quran':
+    case 'tracker':
       return {
-        title: 'Learn Quran A–Z — Arabic Alphabet, Harakat & Tajweed | Noor',
+        title: 'Daily Ibadat & Habit Tracker — Namaz, Quran & Azkar | Noor',
         description:
-          'Beginner Noorani Qaida guide with all 29 Arabic letters, tap-to-hear audio, Makhraj, Harakat, Tanween, Tashdeed, Madd & Tajweed rules.',
+          'Track your 5 daily prayers, Quran reading goal, morning/evening Azkar, Tasbeeh, and custom Islamic habits with streaks and 7-day history.',
       };
-    case 'learn-lesson': {
-      const l = LEARN_LESSONS.find((item) => item.slug === route.slug);
-      return {
-        title: l ? `${l.titleEn} — Learn Quran | Noor` : 'Learn Quran Lesson | Noor',
-        description: l
-          ? `${l.subtitleEn}. Interactive audio examples with Urdu and English guidance.`
-          : 'Interactive Quran learning lesson with audio pronunciation on Noor.',
-      };
-    }
     case 'names':
       return {
         title: '563 Muslim Baby Names — Boy & Girl Meanings | Noor',

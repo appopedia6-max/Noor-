@@ -8,13 +8,13 @@ import {
   CalendarDays,
   CalendarHeart,
   Check,
+  CheckSquare,
   Clapperboard,
   Clock,
   Compass,
   Copy,
   Download,
   FileText,
-  GraduationCap,
   Heart,
   Layers,
   Loader2,
@@ -189,7 +189,7 @@ const EXPLORE_LIBRARY: {
   route: Route;
   icon: React.FC<{ className?: string; strokeWidth?: number }>;
 }[] = [
-  { label: '3D Ayat Studio', sub: '3D Edit & Animations', route: { page: 'studio' }, icon: Layers },
+  { label: 'Ibadat Tracker', sub: 'Namaz & Streak', route: { page: 'tracker' }, icon: CheckSquare },
   { label: 'The Quran', sub: '114 Surahs · Audio', route: { page: 'quran' }, icon: BookOpen },
   { label: 'Hadith', sub: '9 Authentic Books', route: { page: 'hadith' }, icon: Compass },
   { label: 'Articles', sub: 'English & اردو', route: { page: 'articles' }, icon: FileText },
@@ -198,7 +198,6 @@ const EXPLORE_LIBRARY: {
   { label: 'Durood Shareef', sub: '24 Salawat', route: { page: 'durood' }, icon: Sparkles },
   { label: 'Namaz Guide', sub: 'Method & Rakats', route: { page: 'namaz' }, icon: Layers },
   { label: '6 Kalmas', sub: 'Arabic, EN & UR', route: { page: 'kalmas' }, icon: ShieldCheck },
-  { label: 'Learn Quran', sub: 'Qaida A–Z Audio', route: { page: 'learn-quran' }, icon: GraduationCap },
   { label: 'Tasbeeh', sub: 'Zikr Counter', route: { page: 'tasbeeh' }, icon: Repeat },
   { label: 'Muslim Names', sub: '563 Meanings', route: { page: 'names' }, icon: Users },
 ];
@@ -821,7 +820,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({ variant, onActiveC
               {[
                 { label: 'Daily Articles', route: { page: 'articles' as const }, icon: FileText },
                 { label: 'History & Prophets', route: { page: 'history' as const }, icon: Clock },
-                { label: 'Learn Quran (A–Z)', route: { page: 'learn-quran' as const }, icon: GraduationCap },
+                { label: 'Ibadat Tracker', route: { page: 'tracker' as const }, icon: CheckSquare },
                 { label: 'Muslim Names (563)', route: { page: 'names' as const }, icon: Users },
                 { label: 'Eids & Blessed Days', route: { page: 'eids' as const }, icon: CalendarHeart },
               ].map((item) => {
@@ -849,17 +848,6 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({ variant, onActiveC
               Studio &amp; Saved
             </p>
             <div className="space-y-0.5">
-              <button
-                type="button"
-                onClick={() => {
-                  navigate({ page: 'studio' });
-                  onCloseMobile?.();
-                }}
-                className="flex min-h-[34px] w-full items-center gap-2.5 rounded-lg px-2 text-left text-[12.5px] font-medium text-[#2F3E38] hover:bg-[#EEF2EF] cursor-pointer dark:text-[#CFDAD5] dark:hover:bg-[#17211E]"
-              >
-                <Layers className="h-3.5 w-3.5 shrink-0 text-[#1D6A5F] dark:text-[#6CC0B1]" strokeWidth={1.8} />
-                <span className="truncate">3D Ayat Studio</span>
-              </button>
               <button
                 type="button"
                 onClick={() => {

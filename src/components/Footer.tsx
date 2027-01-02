@@ -19,7 +19,7 @@ export const Footer: React.FC = () => {
                 e.preventDefault();
                 navigate({ page: 'home' });
               }}
-              className="font-wordmark text-4xl font-semibold text-[#17211D] dark:text-[#EAF0EC]"
+              className="font-wordmark text-4xl font-semibold bg-gradient-to-r from-[#0F766E] to-[#1D4ED8] bg-clip-text text-transparent dark:from-[#5EEAD4] dark:to-[#93C5FD]"
             >
               Noor
             </a>
@@ -53,13 +53,13 @@ export const Footer: React.FC = () => {
               <h3 className="text-xs font-semibold text-[#17211D] dark:text-[#EAF0EC]">AI &amp; Science</h3>
               <ul className="mt-3 space-y-2.5 text-sm text-[#52625B] dark:text-[#9AA9A2]">
                 <li>
-                  <button type="button" onClick={() => navigate({ page: 'home' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
+                  <button type="button" onClick={() => navigate({ page: 'youtube-ai' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
                     Ask Noor AI
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate({ page: 'studio' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
-                    3D Ayat Studio
+                  <button type="button" onClick={() => navigate({ page: 'tracker' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
+                    Ibadat Tracker
                   </button>
                 </li>
                 <li>
@@ -119,11 +119,6 @@ export const Footer: React.FC = () => {
             <div>
               <h3 className="text-xs font-semibold text-[#17211D] dark:text-[#EAF0EC]">More &amp; Saved</h3>
               <ul className="mt-3 space-y-2.5 text-sm text-[#52625B] dark:text-[#9AA9A2]">
-                <li>
-                  <button type="button" onClick={() => navigate({ page: 'learn-quran' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
-                    Learn Quran (A–Z)
-                  </button>
-                </li>
                 <li>
                   <button type="button" onClick={() => navigate({ page: 'names' })} className="hover:text-[#1D6A5F] dark:hover:text-[#6CC0B1] cursor-pointer">
                     Muslim Names

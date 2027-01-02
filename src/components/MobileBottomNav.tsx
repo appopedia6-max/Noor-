@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Compass, Layers, Menu, Sparkles } from 'lucide-react';
+import { BookOpen, CheckSquare, Home, Menu, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import type { Route } from '../types';
 
@@ -13,30 +13,35 @@ const TABS: {
   match: string[];
   icon: React.FC<{ className?: string; strokeWidth?: number }>;
 }[] = [
-  { label: 'Ask AI', route: { page: 'home' }, match: ['home', 'youtube-ai'], icon: Sparkles },
+  { label: 'Home', route: { page: 'home' }, match: ['home'], icon: Home },
   {
     label: 'Quran',
     route: { page: 'quran' },
-    match: ['quran', 'surah', 'ayah', 'tafseer', 'learn-quran', 'learn-lesson'],
+    match: ['quran', 'surah', 'ayah', 'tafseer'],
     icon: BookOpen,
   },
   {
-    label: 'Hadith',
-    route: { page: 'hadith' },
-    match: ['hadith', 'hadith-collection', 'hadith-section', 'hadith-number', 'hadith-detail'],
-    icon: Compass,
+    label: 'Tracker',
+    route: { page: 'tracker' },
+    match: ['tracker'],
+    icon: CheckSquare,
   },
   {
-    label: 'Studio',
-    route: { page: 'studio' },
-    match: ['studio'],
-    icon: Layers,
+    label: 'Ask AI',
+    route: { page: 'youtube-ai' },
+    match: ['youtube-ai'],
+    icon: Sparkles,
   },
 ];
 
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onOpenMore }) => {
   const { route, navigate } = useApp();
   const moreActive = [
+    'hadith',
+    'hadith-collection',
+    'hadith-section',
+    'hadith-number',
+    'hadith-detail',
     'articles',
     'article-detail',
     'history',

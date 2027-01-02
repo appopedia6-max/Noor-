@@ -3,11 +3,11 @@ import {
   Bookmark,
   BookOpen,
   CalendarHeart,
+  CheckSquare,
   Clapperboard,
   Clock,
   Compass,
   FileText,
-  GraduationCap,
   Heart,
   Layers,
   Moon,
@@ -36,6 +36,7 @@ interface DrawerSection {
     meta: string;
     route: Route;
     icon: React.FC<{ className?: string; strokeWidth?: number }>;
+    iconBg: string;
   }[];
 }
 
@@ -49,38 +50,37 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
     {
       title: 'AI & Tools',
       items: [
-        { label: 'Noor AI Chat', meta: 'Islam & Science', route: { page: 'home' }, icon: Sparkles },
-        { label: '3D Ayat Studio', meta: 'PicsArt & Anim', route: { page: 'studio' }, icon: Layers },
-        { label: 'Surah Video Mode', meta: '16:9 & Shorts', route: { page: 'cinema', surahId: 1 }, icon: Clapperboard },
+        { label: 'Noor AI Chat', meta: 'Islam & Science', route: { page: 'youtube-ai' }, icon: Sparkles, iconBg: 'bg-gradient-to-br from-[#0F766E] to-[#B45309] text-white' },
+        { label: 'Ibadat Tracker', meta: 'Namaz & Habits', route: { page: 'tracker' }, icon: CheckSquare, iconBg: 'bg-gradient-to-br from-teal-500 to-cyan-700 text-white' },
+        { label: 'Surah Video Mode', meta: '16:9 & Shorts', route: { page: 'cinema', surahId: 1 }, icon: Clapperboard, iconBg: 'bg-gradient-to-br from-red-500 to-rose-700 text-white' },
       ],
     },
     {
       title: 'Scripture & Worship',
       items: [
-        { label: 'The Quran', meta: '114 Surahs', route: { page: 'quran' }, icon: BookOpen },
-        { label: 'Hadith Collections', meta: '9 Books', route: { page: 'hadith' }, icon: Compass },
-        { label: 'Namaz Guide', meta: 'Method & Rakats', route: { page: 'namaz' }, icon: Layers },
-        { label: 'Masnoon Duas', meta: 'Daily Prayers', route: { page: 'duas' }, icon: Heart },
-        { label: 'Durood Shareef', meta: '24 Salawat', route: { page: 'durood' }, icon: Sparkles },
-        { label: '6 Kalmas', meta: 'Arabic, EN & UR', route: { page: 'kalmas' }, icon: ShieldCheck },
-        { label: 'Digital Tasbeeh', meta: 'Zikr Counter', route: { page: 'tasbeeh' }, icon: Repeat },
+        { label: 'The Quran', meta: '114 Surahs', route: { page: 'quran' }, icon: BookOpen, iconBg: 'bg-gradient-to-br from-emerald-500 to-teal-700 text-white' },
+        { label: 'Hadith Collections', meta: '9 Books', route: { page: 'hadith' }, icon: Compass, iconBg: 'bg-gradient-to-br from-blue-500 to-indigo-700 text-white' },
+        { label: 'Namaz Guide', meta: 'Method & Rakats', route: { page: 'namaz' }, icon: Layers, iconBg: 'bg-gradient-to-br from-amber-500 to-orange-600 text-white' },
+        { label: 'Masnoon Duas', meta: 'Daily Prayers', route: { page: 'duas' }, icon: Heart, iconBg: 'bg-gradient-to-br from-rose-500 to-pink-700 text-white' },
+        { label: 'Durood Shareef', meta: '24 Salawat', route: { page: 'durood' }, icon: Sparkles, iconBg: 'bg-gradient-to-br from-violet-500 to-purple-700 text-white' },
+        { label: '6 Kalmas', meta: 'Arabic, EN & UR', route: { page: 'kalmas' }, icon: ShieldCheck, iconBg: 'bg-gradient-to-br from-sky-500 to-blue-700 text-white' },
+        { label: 'Digital Tasbeeh', meta: 'Zikr Counter', route: { page: 'tasbeeh' }, icon: Repeat, iconBg: 'bg-gradient-to-br from-indigo-500 to-violet-700 text-white' },
       ],
     },
     {
       title: 'Knowledge & Heritage',
       items: [
-        { label: 'Daily Articles', meta: 'English & اردو', route: { page: 'articles' }, icon: FileText },
-        { label: 'History & Prophets', meta: '35 Figures', route: { page: 'history' }, icon: Clock },
-        { label: 'Learn Quran (A–Z)', meta: 'Audio Qaida', route: { page: 'learn-quran' }, icon: GraduationCap },
-        { label: 'Muslim Names', meta: '563 Meanings', route: { page: 'names' }, icon: Users },
-        { label: 'Eids & Blessed Days', meta: 'Sunnah Guide', route: { page: 'eids' }, icon: CalendarHeart },
+        { label: 'Daily Articles', meta: 'English & اردو', route: { page: 'articles' }, icon: FileText, iconBg: 'bg-gradient-to-br from-cyan-600 to-teal-700 text-white' },
+        { label: 'History & Prophets', meta: '35 Figures', route: { page: 'history' }, icon: Clock, iconBg: 'bg-gradient-to-br from-orange-500 to-amber-700 text-white' },
+        { label: 'Muslim Names', meta: '563 Meanings', route: { page: 'names' }, icon: Users, iconBg: 'bg-gradient-to-br from-pink-500 to-rose-600 text-white' },
+        { label: 'Eids & Blessed Days', meta: 'Sunnah Guide', route: { page: 'eids' }, icon: CalendarHeart, iconBg: 'bg-gradient-to-br from-yellow-500 to-amber-600 text-white' },
       ],
     },
     {
       title: 'Personal',
       items: [
-        { label: 'Bookmarks & Notes', meta: `${bookmarks.length} saved`, route: { page: 'bookmarks' }, icon: Bookmark },
-        { label: 'Offline Library', meta: `${offlineSurahIds.length + 6} Surahs`, route: { page: 'offline' }, icon: WifiOff },
+        { label: 'Bookmarks & Notes', meta: `${bookmarks.length} saved`, route: { page: 'bookmarks' }, icon: Bookmark, iconBg: 'bg-gradient-to-br from-sky-600 to-indigo-600 text-white' },
+        { label: 'Offline Library', meta: `${offlineSurahIds.length + 6} Surahs`, route: { page: 'offline' }, icon: WifiOff, iconBg: 'bg-gradient-to-br from-slate-500 to-slate-700 text-white' },
       ],
     },
   ];
@@ -131,7 +131,9 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
                       className="flex min-h-[48px] w-full items-center justify-between gap-3 text-left text-sm font-medium text-[#17211D] cursor-pointer dark:text-[#EAF0EC]"
                     >
                       <span className="flex items-center gap-3 min-w-0">
-                        <Icon className="h-4.5 w-4.5 shrink-0 text-[#1D6A5F] dark:text-[#6CC0B1]" strokeWidth={1.8} />
+                        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl shadow-xs ${item.iconBg}`}>
+                          <Icon className="h-4 w-4" strokeWidth={2} />
+                        </span>
                         <span className="truncate">{item.label}</span>
                       </span>
                       <span className="shrink-0 text-xs text-[#64746D] tabular-nums dark:text-[#8E9F98]">
