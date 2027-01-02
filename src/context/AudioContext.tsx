@@ -21,7 +21,7 @@ interface AudioContextValue {
   prevAyah: () => void;
   seek: (time: number) => void;
   stop: () => void;
-  speakArabicText: (text: string, label: string) => void;
+  speakArabicText: (text: string, label: string, options?: { rate?: number }) => void;
   stopSpeech: () => void;
   isSpeakingLabel: string | null;
 }
@@ -362,7 +362,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   const speakArabicText = useCallback(
-    (text: string, label: string) => {
+    (text: string, label: string, options?: { rate?: number }) => {
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
       if (isSpeakingLabel === label) {
         stopSpeech();
@@ -372,14 +372,24 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         audioRef.current.pause();
         setIsPlaying(false);
       }
-      window.speechSynthesis.cancel();
+      const synth = window.speechSynthesis;
+      synth.cancel();
+
+      const voices = synth.getVoices ? synth.getVoices() : [];
+      const arabicVoice =
+        voices.find((v) => v.lang.toLowerCase() === 'ar-sa') ||
+        voices.find((v) => v.lang.toLowerCase() === 'ar-eg') ||
+        voices.find((v) => v.lang.toLowerCase().startsWith('ar'));
+
       const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'ar-SA';
-      utter.rate = 0.85;
+      utter.lang = arabicVoice?.lang || 'ar-SA';
+      if (arabicVoice) utter.voice = arabicVoice;
+      utter.rate = options?.rate ?? 0.8;
+      utter.pitch = 1;
       utter.onend = () => setIsSpeakingLabel(null);
       utter.onerror = () => setIsSpeakingLabel(null);
       setIsSpeakingLabel(label);
-      window.speechSynthesis.speak(utter);
+      synth.speak(utter);
     },
     [isPlaying, isSpeakingLabel, stopSpeech]
   );

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { getArticleBySlug } from '../data/articlesData';
 import { DUROOD_DATA } from '../data/duroodData';
 import { EIDS_DATA } from '../data/eidsData';
 import { HISTORY_DATA } from '../data/historyData';
@@ -38,6 +39,12 @@ function getPageMeta(route: Route): PageMeta {
       return {
         title: DEFAULT_TITLE,
         description: DEFAULT_DESCRIPTION,
+      };
+    case 'studio':
+      return {
+        title: '3D Ayat Studio — PicsArt-Style Islamic Photo & Animation Maker | Noor',
+        description:
+          'Create 3D Islamic Ayat pictures and animated videos with custom Quran verses from all 114 Surahs, HD backgrounds, photo filters, 3D extrusion, fonts, ornaments, and MS Word-style animations.',
       };
     case 'quran':
       return {
@@ -270,6 +277,40 @@ function getPageMeta(route: Route): PageMeta {
         description:
           'Count SubhanAllah, Alhamdulillah, Allahu Akbar, Astaghfirullah & Durood Shareef with circular progress ring, vibration, undo & saved daily totals.',
       };
+    case 'articles':
+      return {
+        title: 'Islamic Science & Reflection Articles (English & اردو) | Noor',
+        description:
+          'Permanent bilingual archive of daily Islamic articles covering the Quran, Hadith, universe, human hormones, sleep, fasting, healing, and oceans in separate English and Urdu pages.',
+      };
+    case 'article-detail': {
+      const art = getArticleBySlug(route.slug);
+      if (!art) {
+        return {
+          title: 'Islamic Article | Noor',
+          description: DEFAULT_DESCRIPTION,
+        };
+      }
+      const v = art[route.lang];
+      return {
+        title: v.seoTitle,
+        description: v.seoDescription,
+      };
+    }
+    case 'youtube-ai':
+      return {
+        title: 'Islamic YouTube Script AI Studio — A-to-Z Generator | Noor',
+        description:
+          'Generate complete A-to-Z Islamic YouTube scripts from title and word count: hooks, B-roll cues, thumbnails, SEO titles, descriptions, tags, and follow-up chat.',
+      };
+    case 'cinema': {
+      const s = getSurahMeta(route.surahId);
+      const label = s ? `Surah ${s.englishName}` : `Surah ${route.surahId}`;
+      return {
+        title: `${label} Video Recording Mode (16:9 & Shorts) | Noor`,
+        description: `Record peaceful ${label} recitation videos with synced Arabic, Urdu, and English subtitles in 16:9 YouTube or 9:16 Shorts format.`,
+      };
+    }
     case 'bookmarks':
       return {
         title: 'My Bookmarks & Saved Notes | Noor',

@@ -16,6 +16,7 @@ import { AppProvider, useApp } from './context/AppContext';
 import { AudioProvider, useAudio } from './context/AudioContext';
 import { BookmarksProvider } from './context/BookmarksContext';
 import { useSEO } from './hooks/useSEO';
+import { ArticleDetailPage, ArticlesIndexPage } from './pages/ArticlesPage';
 import { AyahPage } from './pages/AyahPage';
 import { BookmarksPage } from './pages/BookmarksPage';
 import { DuaDetailPage, DuasIndexPage, HisnChapterPage } from './pages/DuasPage';
@@ -30,6 +31,7 @@ import { HistoryDetailPage } from './pages/HistoryDetailPage';
 import { HistoryIndexPage } from './pages/HistoryIndexPage';
 import { HistoryKeyPage } from './pages/HistoryKeyPage';
 import { HomePage } from './pages/HomePage';
+import { Studio3DPage } from './pages/Studio3DPage';
 import { KalmaDetailPage, KalmasIndexPage } from './pages/KalmasPage';
 import { LearnLessonPage, LearnQuranIndexPage } from './pages/LearnQuranPage';
 import { NameDetailPage, NamesIndexPage } from './pages/NamesPage';
@@ -38,21 +40,27 @@ import { NamazRecitationsPage } from './pages/NamazRecitationsPage';
 import { OfflineLibraryPage } from './pages/OfflineLibraryPage';
 import { ProphetDetailPage } from './pages/ProphetDetailPage';
 import { QuranIndexPage } from './pages/QuranIndexPage';
+import { SurahCinemaPage } from './pages/SurahCinemaPage';
 import { SurahPage } from './pages/SurahPage';
 import { TafseerPage } from './pages/TafseerPage';
 import { TasbeehPage } from './pages/TasbeehPage';
+import { YouTubeAIPage } from './pages/YouTubeAIPage';
 
 const AppShell: React.FC = () => {
   const { route, toast } = useApp();
   const { track } = useAudio();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [chatActive, setChatActive] = useState(false);
 
   useSEO(route);
+
+  const isImmersiveChat =
+    route.page === 'youtube-ai' || route.page === 'studio' || (route.page === 'home' && chatActive);
 
   const renderPage = () => {
     switch (route.page) {
       case 'home':
-        return <HomePage />;
+        return <HomePage onActiveChatChange={setChatActive} />;
       case 'quran':
         return <QuranIndexPage />;
       case 'surah':
@@ -129,6 +137,16 @@ const AppShell: React.FC = () => {
         return <EidDetailPage slug={route.slug} />;
       case 'tasbeeh':
         return <TasbeehPage />;
+      case 'articles':
+        return <ArticlesIndexPage />;
+      case 'article-detail':
+        return <ArticleDetailPage slug={route.slug} lang={route.lang} />;
+      case 'youtube-ai':
+        return <YouTubeAIPage />;
+      case 'cinema':
+        return <SurahCinemaPage surahId={route.surahId} />;
+      case 'studio':
+        return <Studio3DPage />;
       case 'bookmarks':
         return <BookmarksPage />;
       case 'offline':
@@ -137,7 +155,7 @@ const AppShell: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-[#F8F9F7] text-[#17211D] dark:bg-[#0F1513] dark:text-[#EAF0EC]">
+    <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-[#FAF9F6] text-[#17211D] dark:bg-[#0D1311] dark:text-[#EAF0EC]">
       <SplashAnimation />
       <Header onOpenMobileMenu={() => setMobileMenuOpen(true)} />
       <OfflineBanner />
@@ -146,7 +164,7 @@ const AppShell: React.FC = () => {
         {renderPage()}
       </div>
 
-      <Footer />
+      {!isImmersiveChat && <Footer />}
       <AudioPlayerBar />
       <MobileBottomNav onOpenMore={() => setMobileMenuOpen(true)} />
       <MobileDrawer open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />

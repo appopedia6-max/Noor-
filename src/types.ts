@@ -36,6 +36,11 @@ export type Route =
   | { page: 'eids' }
   | { page: 'eid-detail'; slug: string }
   | { page: 'tasbeeh' }
+  | { page: 'articles' }
+  | { page: 'article-detail'; slug: string; lang: 'en' | 'ur' }
+  | { page: 'youtube-ai' }
+  | { page: 'cinema'; surahId: number }
+  | { page: 'studio' }
   | { page: 'bookmarks' }
   | { page: 'offline' };
 
@@ -165,7 +170,8 @@ export type BookmarkType =
   | 'namaz'
   | 'lesson'
   | 'name'
-  | 'eid';
+  | 'eid'
+  | 'article';
 
 export interface BookmarkEntry {
   key: string; // e.g. ayah:2:255

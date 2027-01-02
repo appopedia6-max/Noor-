@@ -1,3 +1,5 @@
+import sanctuaryDawnImg from '../assets/images/daily_sanctuary_dawn_1798861005313.jpg';
+import celestialDomeImg from '../assets/images/daily_celestial_dome_1798861005102.jpg';
 import desertDuskImg from '../assets/images/studio_bg_desert_dusk_1798718038112.jpg';
 import emeraldTileImg from '../assets/images/studio_bg_emerald_tile_1798718038019.jpg';
 import goldLanternsImg from '../assets/images/studio_bg_gold_lanterns_1798718038234.jpg';
@@ -55,6 +57,20 @@ export interface StudioBackground {
 }
 
 export const STUDIO_BACKGROUNDS: StudioBackground[] = [
+  {
+    id: 'celestial-dome',
+    label: 'Celestial Twilight Dome',
+    kind: 'photo',
+    imageSrc: celestialDomeImg,
+    recommendedText: 'gold',
+  },
+  {
+    id: 'sanctuary-dawn',
+    label: 'Golden Marble Sanctuary Dawn',
+    kind: 'photo',
+    imageSrc: sanctuaryDawnImg,
+    recommendedText: 'ivory',
+  },
   {
     id: 'midnight-dome',
     label: 'Midnight Dome Sky',

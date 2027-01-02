@@ -15,6 +15,63 @@ import {
   type SoundExample,
 } from '../data/learnQuranData';
 
+// Speak full classical Arabic letter names instead of raw single letters, which browser TTS often mispronounces.
+const ARABIC_LETTER_SPEECH_MAP: Record<string, string> = {
+  'ا': 'أَلِف',
+  'ب': 'بَاء',
+  'ت': 'تَاء',
+  'ث': 'ثَاء',
+  'ج': 'جِيم',
+  'ح': 'حَاء',
+  'خ': 'خَاء',
+  'د': 'دَال',
+  'ذ': 'ذَال',
+  'ر': 'رَاء',
+  'ز': 'زَاي',
+  'س': 'سِين',
+  'ش': 'شِين',
+  'ص': 'صَاد',
+  'ض': 'ضَاد',
+  'ط': 'طَاء',
+  'ظ': 'ظَاء',
+  'ع': 'عَيْن',
+  'غ': 'غَيْن',
+  'ف': 'فَاء',
+  'ق': 'قَاف',
+  'ك': 'كَاف',
+  'ل': 'لَام',
+  'م': 'مِيم',
+  'ن': 'نُون',
+  'و': 'وَاو',
+  'ه': 'هَاء',
+  'ء': 'هَمْزَة',
+  'ي': 'يَاء',
+};
+
+const SOUND_EXAMPLE_SPEECH_MAP: Record<string, string> = {
+  'بَ': 'بَاء فَتْحَة بَ',
+  'تَ': 'تَاء فَتْحَة تَ',
+  'بِ': 'بَاء كَسْرَة بِ',
+  'تِ': 'تَاء كَسْرَة تِ',
+  'بُ': 'بَاء ضَمَّة بُ',
+  'تُ': 'تَاء ضَمَّة تُ',
+  'بً': 'بَنْ',
+  'بٍ': 'بِنْ',
+  'بٌ': 'بُنْ',
+  'أَبْ': 'أَبْ',
+  'مَا': 'مَا',
+  'فِي': 'فِي',
+  'نُو': 'نُو',
+};
+
+function getSpeakableQaidaLetter(letter: string, fallbackName: string): string {
+  return ARABIC_LETTER_SPEECH_MAP[letter] || fallbackName;
+}
+
+function getSpeakableExample(arabic: string): string {
+  return SOUND_EXAMPLE_SPEECH_MAP[arabic] || arabic;
+}
+
 export const LearnQuranIndexPage: React.FC = () => {
   const { navigate } = useApp();
 
@@ -142,7 +199,7 @@ const ExampleGroupSection: React.FC<{
                 <button
                   key={label}
                   type="button"
-                  onClick={() => speakArabicText(ex.arabic, label)}
+                  onClick={() => speakArabicText(getSpeakableExample(ex.arabic), label, { rate: 0.66 })}
                   className={`flex flex-col items-center rounded-xl border p-4 text-center transition-colors cursor-pointer ${
                     active
                       ? 'border-[#1D6A5F] bg-[#1D6A5F]/10 dark:border-[#55A99B] dark:bg-[#55A99B]/15'
@@ -203,7 +260,7 @@ export const LearnLessonPage: React.FC<LearnLessonPageProps> = ({ slug }) => {
 
   const handleSelectLetter = (letter: ArabicLetter) => {
     setSelectedLetter(letter);
-    speakArabicText(letter.letter, `letter-${letter.order}`);
+    speakArabicText(getSpeakableQaidaLetter(letter.letter, letter.nameEn), `letter-${letter.order}`, { rate: 0.66 });
   };
 
   const renderBody = () => {
@@ -243,7 +300,13 @@ export const LearnLessonPage: React.FC<LearnLessonPageProps> = ({ slug }) => {
 
               <button
                 type="button"
-                onClick={() => speakArabicText(selectedLetter.letter, selAudioLabel)}
+                onClick={() =>
+                  speakArabicText(
+                    getSpeakableQaidaLetter(selectedLetter.letter, selectedLetter.nameEn),
+                    selAudioLabel,
+                    { rate: 0.66 }
+                  )
+                }
                 className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-lg bg-[#1D6A5F] px-5 text-xs font-medium text-white hover:bg-[#155249] cursor-pointer dark:bg-[#2A7F72]"
               >
                 {selSpeaking ? <Square className="h-3.5 w-3.5 fill-current" /> : <Volume2 className="h-4 w-4" />}
@@ -360,7 +423,7 @@ export const LearnLessonPage: React.FC<LearnLessonPageProps> = ({ slug }) => {
                   </div>
                   <button
                     type="button"
-                    onClick={() => speakArabicText(rule.example.arabic, label)}
+                    onClick={() => speakArabicText(rule.example.arabic, label, { rate: 0.68 })}
                     className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#E0E6E2] bg-[#FFFFFF] px-3 text-xs font-medium text-[#1D6A5F] hover:bg-[#EEF4F0] cursor-pointer dark:border-[#273430] dark:bg-[#161E1B] dark:text-[#65BBA9]"
                   >
                     {speaking ? <Square className="h-3 w-3 fill-current" /> : <Volume2 className="h-3.5 w-3.5" />}

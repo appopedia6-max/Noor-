@@ -5,13 +5,10 @@ import {
   Loader2,
   RotateCcw,
   Search,
-  Square,
-  Volume2,
   WifiOff,
 } from 'lucide-react';
 import { BookmarkButton } from '../components/BookmarkButton';
 import { useApp } from '../context/AppContext';
-import { useAudio } from '../context/AudioContext';
 import { DUA_CATEGORIES, DUAS_DATA } from '../data/duasData';
 import { fetchHisnChapters, type HisnChapter } from '../lib/hisnService';
 
@@ -140,7 +137,7 @@ export const DuasIndexPage: React.FC = () => {
               Essential Masnoon &amp; Noor Duas
             </h2>
             <p className="text-xs text-[#52625B] dark:text-[#9AA9A2]">
-              Tap any Dua name to open its full dedicated page with Urdu, English, Arabic, audio, and tasbeeh counter.
+              Tap any Dua name to open its full dedicated page with Urdu, English, Arabic, and tasbeeh counter.
             </p>
           </div>
         </div>
@@ -271,7 +268,6 @@ export const DuasIndexPage: React.FC = () => {
 
 export const HisnChapterPage: React.FC<{ chapterId: number }> = ({ chapterId }) => {
   const { navigate, counters, incrementCounter, resetCounter } = useApp();
-  const { speakArabicText, isSpeakingLabel } = useAudio();
   const [chapters, setChapters] = useState<HisnChapter[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -338,7 +334,6 @@ export const HisnChapterPage: React.FC<{ chapterId: number }> = ({ chapterId }) 
             {chapter.duas.map((d, i) => {
               const key = `hisn:${chapter.id}:${d.id}`;
               const count = counters[key] ?? 0;
-              const speaking = isSpeakingLabel === key;
               return (
                 <article
                   key={d.id}
@@ -349,14 +344,6 @@ export const HisnChapterPage: React.FC<{ chapterId: number }> = ({ chapterId }) 
                       Dua {i + 1} · Repeat {d.repeat}x
                     </span>
                     <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => speakArabicText(d.arabic, key)}
-                        aria-label="Listen"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E0E6E2] text-[#52625B] cursor-pointer dark:border-[#273430] dark:text-[#9AA9A2]"
-                      >
-                        {speaking ? <Square className="h-3.5 w-3.5 text-[#1D6A5F]" /> : <Volume2 className="h-3.5 w-3.5" />}
-                      </button>
                       <BookmarkButton
                         bookmarkKey={key}
                         type="dua"
@@ -436,7 +423,6 @@ export const HisnChapterPage: React.FC<{ chapterId: number }> = ({ chapterId }) 
 
 export const DuaDetailPage: React.FC<{ id: string }> = ({ id }) => {
   const { navigate, counters, incrementCounter, resetCounter } = useApp();
-  const { speakArabicText, isSpeakingLabel } = useAudio();
   const idx = DUAS_DATA.findIndex((d) => d.id === id);
   const dua = idx >= 0 ? DUAS_DATA[idx] : null;
   const prev = idx > 0 ? DUAS_DATA[idx - 1] : null;
@@ -451,7 +437,6 @@ export const DuaDetailPage: React.FC<{ id: string }> = ({ id }) => {
   }
 
   const count = counters[`dua:${dua.id}`] ?? 0;
-  const speaking = isSpeakingLabel === `dua:${dua.id}`;
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
@@ -474,15 +459,7 @@ export const DuaDetailPage: React.FC<{ id: string }> = ({ id }) => {
           {dua.titleUr}
         </p>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y border-[#EDF1EE] py-4 dark:border-[#222E2A]">
-          <button
-            type="button"
-            onClick={() => speakArabicText(dua.arabic, `dua:${dua.id}`)}
-            className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[#E0E6E2] px-3 text-xs font-medium text-[#17211D] cursor-pointer dark:border-[#273430] dark:text-[#EAF0EC]"
-          >
-            {speaking ? <Square className="h-3.5 w-3.5 text-[#1D6A5F]" /> : <Volume2 className="h-3.5 w-3.5 text-[#1D6A5F] dark:text-[#55A99B]" />}
-            <span>{speaking ? 'Stop Audio' : 'Listen (Arabic)'}</span>
-          </button>
+        <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-y border-[#EDF1EE] py-4 dark:border-[#222E2A]">
           <BookmarkButton
             bookmarkKey={`dua:${dua.id}`}
             type="dua"

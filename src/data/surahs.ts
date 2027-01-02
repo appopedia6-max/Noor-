@@ -164,4 +164,17 @@ export function getUrduAudioUrl(globalAyahNumber: number): string {
   return `https://cdn.islamic.network/quran/audio/64/ur.khan/${globalAyahNumber}.mp3`;
 }
 
+const FULL_SURAH_SERVERS: Record<string, string> = {
+  'ar.alafasy': 'https://server8.mp3quran.net/afs',
+  'ar.abdulbasitmurattal': 'https://server7.mp3quran.net/basit',
+  'ar.husary': 'https://server13.mp3quran.net/husr',
+  'ar.shaatree': 'https://server11.mp3quran.net/shatri',
+};
+
+export function getFullSurahAudioUrl(reciterId: string, surahNumber: number): string {
+  const base = FULL_SURAH_SERVERS[reciterId] || FULL_SURAH_SERVERS['ar.alafasy'];
+  const padded = String(Math.max(1, Math.min(114, surahNumber))).padStart(3, '0');
+  return `${base}/${padded}.mp3`;
+}
+
 export const POPULAR_SURAH_IDS = [1, 2, 18, 36, 55, 56, 67, 93, 94, 103, 108, 112, 113, 114];

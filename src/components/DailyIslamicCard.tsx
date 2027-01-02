@@ -23,7 +23,7 @@ const DAILY_ENTRIES: DailyEntry[] = [
     urdu: 'تم میں سب سے بہتر وہ ہے جو قرآن سیکھے اور سکھائے',
     english: 'The best among you are those who learn the Quran and teach it.',
     reference: 'Sahih al-Bukhari · 5027',
-    bgId: 'midnight-dome',
+    bgId: 'celestial-dome',
     stampId: 'muhammad-seal',
     material: 'gold-24k',
   },
@@ -33,7 +33,7 @@ const DAILY_ENTRIES: DailyEntry[] = [
     urdu: 'اے میرے رب! میرے علم میں اضافہ فرما',
     english: 'My Lord, increase me in knowledge.',
     reference: 'Surah Ta-Ha · 20:114',
-    bgId: 'gold-lanterns',
+    bgId: 'sanctuary-dawn',
     stampId: 'allah-seal',
     material: 'gold-24k',
   },
@@ -43,7 +43,7 @@ const DAILY_ENTRIES: DailyEntry[] = [
     urdu: 'اے اللہ! درود نازل فرما حضرت محمد ﷺ اور ان کی آل پر',
     english: 'O Allah, send peace and blessings upon Muhammad ﷺ and his family.',
     reference: 'Salawat upon the Prophet ﷺ',
-    bgId: 'emerald-tile',
+    bgId: 'celestial-dome',
     stampId: 'star-8',
     material: 'pearl-ivory',
   },
@@ -53,7 +53,7 @@ const DAILY_ENTRIES: DailyEntry[] = [
     urdu: 'بیشک ہر مشکل کے ساتھ آسانی ہے',
     english: 'Indeed, with hardship comes ease.',
     reference: 'Surah Ash-Sharh · 94:5',
-    bgId: 'desert-dusk',
+    bgId: 'sanctuary-dawn',
     stampId: 'crescent-star',
     material: 'pearl-ivory',
   },
@@ -73,7 +73,7 @@ const DAILY_ENTRIES: DailyEntry[] = [
     urdu: 'اے میرے رب! آسانی فرما، مشکل نہ فرما اور خیر کے ساتھ مکمل فرما',
     english: 'My Lord, make it easy and complete it with goodness.',
     reference: 'Masnoon Dua',
-    bgId: 'grad-pine-gold',
+    bgId: 'celestial-dome',
     stampId: 'bismillah-crest',
     material: 'gold-24k',
   },
@@ -83,9 +83,9 @@ const DAILY_ENTRIES: DailyEntry[] = [
     urdu: 'آپ ﷺ پر اللہ کی رحمتیں اور سلامتی نازل ہو',
     english: 'May the peace and blessings of Allah be upon him.',
     reference: 'Sahih Muslim · 408',
-    bgId: 'midnight-dome',
+    bgId: 'sanctuary-dawn',
     stampId: 'muhammad-seal',
-    material: 'silver-chrome',
+    material: 'gold-24k',
   },
   {
     kind: 'Quran',
@@ -93,7 +93,7 @@ const DAILY_ENTRIES: DailyEntry[] = [
     urdu: 'تم مجھے یاد کرو، میں تمہیں یاد کروں گا',
     english: 'So remember Me; I will remember you.',
     reference: 'Surah Al-Baqarah · 2:152',
-    bgId: 'grad-sapphire',
+    bgId: 'midnight-dome',
     stampId: 'rub-el-hizb',
     material: 'pearl-ivory',
   },
@@ -103,7 +103,7 @@ const DAILY_ENTRIES: DailyEntry[] = [
     urdu: 'پاکیزگی نصف ایمان ہے',
     english: 'Cleanliness is half of faith.',
     reference: 'Sahih Muslim · 223',
-    bgId: 'emerald-tile',
+    bgId: 'celestial-dome',
     stampId: 'wax-seal',
     material: 'gold-24k',
   },
@@ -113,7 +113,7 @@ const DAILY_ENTRIES: DailyEntry[] = [
     urdu: 'ہمارے لیے اللہ ہی کافی ہے اور وہ بہترین کارساز ہے',
     english: 'Sufficient for us is Allah, and He is the best Disposer of affairs.',
     reference: 'Surah Ali Imran · 3:173',
-    bgId: 'grad-maroon',
+    bgId: 'sanctuary-dawn',
     stampId: 'allah-seal',
     material: 'gold-24k',
   },
@@ -123,7 +123,7 @@ const DAILY_ENTRIES: DailyEntry[] = [
     urdu: 'اور جو اللہ پر بھروسہ کرے تو اللہ اسے کافی ہے',
     english: 'And whoever relies upon Allah — then He is sufficient for him.',
     reference: 'Surah At-Talaq · 65:3',
-    bgId: 'grad-amber',
+    bgId: 'desert-dusk',
     stampId: 'arch-crest',
     material: 'pearl-ivory',
   },
@@ -165,18 +165,21 @@ export const DailyIslamicCard: React.FC<{
       backgroundId: entry.bgId,
       stampId: entry.stampId,
       stampPosition: 'top-center',
-      stampSize: 80,
+      stampSize: 82,
       textMaterial: entry.material,
-      arabicSize: 88,
+      arabicSize: 86,
       urduSize: 38,
       englishSize: 28,
-      depth3D: 10,
+      depth3D: 11,
       angle3D: 130,
       frameStyle: 'double',
-      frameInset: 32,
+      frameInset: 30,
+      frameOpacity: 74,
       glassPanel: 'dark-smoked',
-      glassOpacity: 36,
-      scrimOpacity: 38,
+      glassOpacity: 28,
+      scrimOpacity: 24,
+      bgSaturation: 116,
+      bgBrightness: 96,
       showWatermark: true,
     }),
     [entry, displayHijri]
@@ -232,15 +235,18 @@ export const DailyIslamicCard: React.FC<{
     try {
       const blob = await makeBlob();
       if (!blob) return;
+      const shareText = `${entry.arabic}\n\n${entry.urdu}\n${entry.english}\n— ${entry.reference} (${displayHijri})\n\nhttps://noor-phi-virid.vercel.app`;
       const file = new File([blob], `noor-daily-${entry.kind.toLowerCase()}.png`, { type: 'image/png' });
       if (navigator.share && navigator.canShare?.({ files: [file] })) {
         await navigator.share({
           files: [file],
           title: `Daily ${entry.kind} — Noor`,
-          text: `${entry.english}\n${entry.urdu}\n— ${entry.reference}`,
+          text: shareText,
         });
       } else {
+        await navigator.clipboard?.writeText(shareText).catch(() => {});
         await handleDownload();
+        showToast('Picture downloaded & text copied to share');
       }
     } catch {
       // cancelled
@@ -250,8 +256,17 @@ export const DailyIslamicCard: React.FC<{
   };
 
   return (
-    <div className={placement === 'hero' ? 'mt-7 text-left' : 'mx-auto mt-10 max-w-4xl'}>
-      <div className="overflow-hidden rounded-2xl border border-[#E0E6E2] bg-[#0B110F] dark:border-[#273430]">
+    <div className={placement === 'hero' ? 'text-left' : 'mx-auto mt-10 max-w-4xl'}>
+      <div className="mb-2.5 flex items-center justify-between gap-2 px-0.5">
+        <h2 className="font-display text-xl font-semibold text-[#14201B] sm:text-2xl dark:text-[#F0F5F2]">
+          Daily 3D Reflection
+        </h2>
+        <span className="text-[11px] font-medium text-[#5E6F68] dark:text-[#93A59E]">
+          {entry.kind} · {displayHijri}
+        </span>
+      </div>
+
+      <div className="overflow-hidden rounded-2xl border border-[#D4B36A]/35 bg-[#091310] shadow-[0_14px_38px_-16px_rgba(12,42,35,0.45)] dark:border-[#D4B36A]/25 dark:shadow-[0_16px_42px_-18px_rgba(0,0,0,0.75)]">
         <canvas
           ref={canvasRef}
           className="block h-auto w-full"
@@ -260,7 +275,7 @@ export const DailyIslamicCard: React.FC<{
       </div>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5 px-0.5">
-        <p className="text-xs font-medium leading-snug text-[#52625B] dark:text-[#9AA9A2]">
+        <p className="min-w-0 break-words text-xs font-medium leading-snug text-[#52625B] dark:text-[#9AA9A2]">
           <span className="text-[#1D6A5F] dark:text-[#55A99B]">Today&apos;s {entry.kind}</span> · {entry.reference}
         </p>
         <div className="flex flex-wrap items-center gap-2">
@@ -271,7 +286,7 @@ export const DailyIslamicCard: React.FC<{
             className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#1D6A5F] px-3.5 text-xs font-medium text-white hover:bg-[#155249] cursor-pointer dark:bg-[#2A7F72]"
           >
             <Download className="h-3.5 w-3.5 shrink-0" />
-            <span>Download</span>
+            <span>Save HD</span>
           </button>
           <button
             type="button"

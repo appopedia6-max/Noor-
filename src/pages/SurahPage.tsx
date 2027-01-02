@@ -4,6 +4,7 @@ import {
   ArrowRight,
   BookmarkCheck,
   Check,
+  Clapperboard,
   Copy,
   Download,
   ExternalLink,
@@ -11,6 +12,7 @@ import {
   Loader2,
   Pause,
   Play,
+  Volume2,
   WifiOff,
 } from 'lucide-react';
 import { BookmarkButton } from '../components/BookmarkButton';
@@ -18,7 +20,7 @@ import { ReaderToolbar } from '../components/ReaderToolbar';
 import { useApp } from '../context/AppContext';
 import { useAudio } from '../context/AudioContext';
 import { BUNDLED_SURAHS } from '../data/bundledQuran';
-import { getSurahMeta, SURAHS } from '../data/surahs';
+import { getFullSurahAudioUrl, getSurahMeta, RECITERS, SURAHS } from '../data/surahs';
 import { downloadSurahForOffline, fetchSurah } from '../lib/quranService';
 import type { SurahContent } from '../types';
 
@@ -43,6 +45,8 @@ export const SurahPage: React.FC<SurahPageProps> = ({ surahId }) => {
   const [loading, setLoading] = useState(!BUNDLED_SURAHS[surahId]);
   const [error, setError] = useState<string | null>(null);
   const [savingOffline, setSavingOffline] = useState(false);
+  const [downloadingMp3, setDownloadingMp3] = useState(false);
+  const [fullAudioReciter, setFullAudioReciter] = useState<string>(settings.reciterId || 'ar.alafasy');
 
   const meta = getSurahMeta(surahId);
   const isSavedOffline = offlineSurahIds.includes(surahId) || Boolean(BUNDLED_SURAHS[surahId]);
@@ -127,6 +131,39 @@ export const SurahPage: React.FC<SurahPageProps> = ({ surahId }) => {
     navigator.clipboard?.writeText(text).then(() => showToast(`Copied ${meta.number}:${num}`)).catch(() => {});
   };
 
+  const handleDownloadFullMp3 = async () => {
+    const url = getFullSurahAudioUrl(fullAudioReciter, meta.number);
+    const filename = `Noor-Surah-${String(meta.number).padStart(3, '0')}-${meta.englishName.replace(/\s+/g, '-')}.mp3`;
+    setDownloadingMp3(true);
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('Download failed');
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+      showToast(`Downloading full Surah ${meta.englishName} MP3`);
+    } catch {
+      const a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast(`Opening full Surah ${meta.englishName} MP3 to download`);
+    } finally {
+      setDownloadingMp3(false);
+    }
+  };
+
+  const fullSurahMp3Url = getFullSurahAudioUrl(fullAudioReciter, meta.number);
   const prevSurah = surahId > 1 ? SURAHS[surahId - 2] : null;
   const nextSurah = surahId < 114 ? SURAHS[surahId] : null;
 
@@ -207,7 +244,16 @@ export const SurahPage: React.FC<SurahPageProps> = ({ surahId }) => {
             ) : (
               <Download className="h-3.5 w-3.5" />
             )}
-            <span>{isSavedOffline ? 'Saved Offline' : 'Save for Offline'}</span>
+            <span>{isSavedOffline ? 'Text Saved Offline' : 'Save Text Offline'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate({ page: 'cinema', surahId: meta.number })}
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#9A7D43]/40 bg-[#FBF7EE] px-4 py-2 text-xs font-semibold text-[#7A5E21] hover:bg-[#F5EBD4] cursor-pointer dark:border-[#CFAF6E]/35 dark:bg-[#231F15] dark:text-[#E7C983]"
+          >
+            <Clapperboard className="h-3.5 w-3.5" />
+            <span>Video Mode</span>
           </button>
 
           <BookmarkButton
@@ -220,6 +266,74 @@ export const SurahPage: React.FC<SurahPageProps> = ({ surahId }) => {
             showLabel
           />
         </div>
+
+        {/* Dedicated Full Surah Single-File Audio & One-Tap MP3 Download */}
+        <section
+          aria-label="Full Surah audio and download"
+          className="mx-auto mt-6 max-w-2xl rounded-2xl border border-[#1D6A5F]/25 bg-[#F2F7F4] p-4 text-left sm:p-5 dark:border-[#55A99B]/30 dark:bg-[#14221E]"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex items-center gap-2">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1D6A5F] text-white dark:bg-[#2A7F72]">
+                <Volume2 className="h-4 w-4" />
+              </span>
+              <div>
+                <h2 className="text-sm font-semibold text-[#17211D] dark:text-[#EAF0EC]">
+                  Complete Surah Audio (Single MP3)
+                </h2>
+                <p className="text-[11px] text-[#52625B] dark:text-[#9AA9A2]">
+                  Stream or download the entire Surah {meta.englishName} in one audio file
+                </p>
+              </div>
+            </div>
+
+            <select
+              aria-label="Select reciter for full Surah MP3"
+              value={fullAudioReciter}
+              onChange={(e) => setFullAudioReciter(e.target.value)}
+              className="h-9 rounded-lg border border-[#DCE5DF] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#17211D] focus:border-[#1D6A5F] focus:outline-none dark:border-[#2A3B35] dark:bg-[#161E1B] dark:text-[#EAF0EC]"
+            >
+              {RECITERS.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <audio
+            key={fullSurahMp3Url}
+            controls
+            preload="none"
+            src={fullSurahMp3Url}
+            className="mt-3.5 h-10 w-full rounded-lg"
+          />
+
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <a
+              href={fullSurahMp3Url}
+              target="_blank"
+              rel="noopener noreferrer"
+              download
+              className="text-[11.5px] font-medium text-[#1D6A5F] underline underline-offset-2 hover:text-[#155249] dark:text-[#7AC6B9]"
+            >
+              Direct MP3 Link
+            </a>
+            <button
+              type="button"
+              onClick={handleDownloadFullMp3}
+              disabled={downloadingMp3}
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#1D6A5F] px-3.5 text-xs font-semibold text-white hover:bg-[#155249] disabled:opacity-60 cursor-pointer dark:bg-[#2A7F72]"
+            >
+              {downloadingMp3 ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <Download className="h-3.5 w-3.5" />
+              )}
+              <span>{downloadingMp3 ? 'Downloading MP3…' : 'Download Full Surah MP3'}</span>
+            </button>
+          </div>
+        </section>
 
         {/* Saved Reading Marker (Nishan) Quick Jump */}
         {markedAyah && (

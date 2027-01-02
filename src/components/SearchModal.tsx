@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, CalendarHeart, Clock, Compass, GraduationCap, Heart, Layers, Search, ShieldCheck, Sparkles, Users, X } from 'lucide-react';
+import { ArrowRight, BookOpen, CalendarHeart, Clock, Compass, FileText, GraduationCap, Heart, Layers, Search, ShieldCheck, Sparkles, Users, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { ARTICLES_DATA } from '../data/articlesData';
 import { BUNDLED_SURAHS, FEATURED_AYAHS } from '../data/bundledQuran';
 import { DUAS_DATA } from '../data/duasData';
 import { DUROOD_DATA } from '../data/duroodData';
@@ -18,7 +19,7 @@ import { getSurahMeta, SURAHS } from '../data/surahs';
 import { HADITH_BOOKS } from '../lib/hadithService';
 import type { Route } from '../types';
 
-type FilterTab = 'all' | 'quran' | 'hadith' | 'history' | 'duas' | 'durood' | 'kalma' | 'namaz' | 'learn' | 'names' | 'eids';
+type FilterTab = 'all' | 'quran' | 'hadith' | 'articles' | 'history' | 'duas' | 'durood' | 'kalma' | 'namaz' | 'learn' | 'names' | 'eids';
 
 interface SearchResult {
   key: string;
@@ -520,6 +521,27 @@ export const SearchModal: React.FC = () => {
       }
     }
 
+    // Articles (English & Urdu)
+    if (tab === 'all' || tab === 'articles') {
+      for (const art of ARTICLES_DATA) {
+        if (
+          art.en.title.toLowerCase().includes(q) ||
+          art.en.excerpt.toLowerCase().includes(q) ||
+          art.ur.title.includes(q) ||
+          art.category.toLowerCase().includes(q) ||
+          art.categoryUr.includes(q)
+        ) {
+          list.push({
+            key: `art-${art.slug}`,
+            category: 'articles',
+            title: art.en.title,
+            subtitle: `${art.category} · ${art.en.readTime} · ${art.ur.title}`,
+            route: { page: 'article-detail', slug: art.slug, lang: 'en' },
+          });
+        }
+      }
+    }
+
     return list.slice(0, 28);
   }, [query, tab]);
 
@@ -545,6 +567,8 @@ export const SearchModal: React.FC = () => {
         return <GraduationCap className="h-4 w-4 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.8} />;
       case 'names':
         return <Users className="h-4 w-4 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.8} />;
+      case 'articles':
+        return <FileText className="h-4 w-4 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.8} />;
       case 'eids':
         return <CalendarHeart className="h-4 w-4 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.8} />;
     }
@@ -554,6 +578,7 @@ export const SearchModal: React.FC = () => {
     { id: 'all', label: 'All' },
     { id: 'quran', label: 'Quran' },
     { id: 'hadith', label: 'Hadith' },
+    { id: 'articles', label: 'Articles' },
     { id: 'history', label: 'History' },
     { id: 'duas', label: 'Duas' },
     { id: 'durood', label: 'Durood' },
@@ -621,16 +646,44 @@ export const SearchModal: React.FC = () => {
         {/* Results */}
         <div className="max-h-[60vh] overflow-y-auto divide-y divide-[#EDF1EE] dark:divide-[#202B27]">
           {query.trim().length >= 2 && (
-            <button
-              type="button"
-              onClick={() => {
-                navigate({ page: 'history-search', query: query.trim() });
-                setSearchOpen(false);
-              }}
-              className="flex w-full items-center justify-between gap-4 bg-[#F5F8F6] px-4 py-3 text-left transition-colors hover:bg-[#EAF1EC] cursor-pointer dark:bg-[#17221E] dark:hover:bg-[#1F2D28]"
-            >
-              <div className="flex min-w-0 items-center gap-3">
-                <Search className="h-4 w-4 shrink-0 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.9} />
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    sessionStorage.setItem('noor_pending_ai_prompt', query.trim());
+                  } catch {
+                    // ignore
+                  }
+                  window.dispatchEvent(new CustomEvent('noor:ask-ai', { detail: query.trim() }));
+                  navigate({ page: 'home' });
+                  setSearchOpen(false);
+                }}
+                className="flex w-full items-center justify-between gap-4 bg-[#EEF5F2] px-4 py-3 text-left transition-colors hover:bg-[#E1ECE7] cursor-pointer dark:bg-[#15241F] dark:hover:bg-[#1B2E28]"
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <Sparkles className="h-4 w-4 shrink-0 text-[#1D6A5F] dark:text-[#6CC0B1]" strokeWidth={1.9} />
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium text-[#1D6A5F] dark:text-[#74C5B6]">
+                      Ask Noor AI about &ldquo;{query.trim()}&rdquo;
+                    </p>
+                    <p className="truncate text-xs text-[#52625B] dark:text-[#9AA9A2]">
+                      Get a detailed Islamic &amp; scientific answer with visuals
+                    </p>
+                  </div>
+                </div>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#1D6A5F] dark:text-[#6CC0B1]" />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  navigate({ page: 'history-search', query: query.trim() });
+                  setSearchOpen(false);
+                }}
+                className="flex w-full items-center justify-between gap-4 bg-[#F5F8F6] px-4 py-3 text-left transition-colors hover:bg-[#EAF1EC] cursor-pointer dark:bg-[#17221E] dark:hover:bg-[#1F2D28]"
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <Search className="h-4 w-4 shrink-0 text-[#1D6A5F] dark:text-[#55A99B]" strokeWidth={1.9} />
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium text-[#1D6A5F] dark:text-[#55A99B]">
                     Open Topic Page for &ldquo;{query.trim()}&rdquo;
@@ -640,8 +693,9 @@ export const SearchModal: React.FC = () => {
                   </p>
                 </div>
               </div>
-              <ArrowRight className="h-4 w-4 shrink-0 text-[#1D6A5F] dark:text-[#55A99B]" />
-            </button>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#1D6A5F] dark:text-[#55A99B]" />
+              </button>
+            </>
           )}
           {results.length === 0 ? (
             <div className="px-6 py-12 text-center">

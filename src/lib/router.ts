@@ -156,6 +156,31 @@ export function parseRoute(pathname: string): Route {
     return { page: 'tasbeeh' };
   }
 
+  if (parts[0] === 'articles' || parts[0] === 'article') {
+    if (parts.length >= 2) {
+      const slug = decodeURIComponent(parts[1]).toLowerCase();
+      const rawLang = parts[2]?.toLowerCase();
+      const lang: 'en' | 'ur' = rawLang === 'ur' || rawLang === 'urdu' ? 'ur' : 'en';
+      return { page: 'article-detail', slug, lang };
+    }
+    return { page: 'articles' };
+  }
+
+  if (parts[0] === 'youtube-ai' || parts[0] === 'yt-ai' || parts[0] === 'script-ai') {
+    return { page: 'youtube-ai' };
+  }
+
+  if (parts[0] === 'cinema' || parts[0] === 'video-mode' || parts[0] === 'surah-video') {
+    const surahId = Number(parts[1]);
+    if (Number.isInteger(surahId) && surahId >= 1 && surahId <= 114) {
+      return { page: 'cinema', surahId };
+    }
+    return { page: 'cinema', surahId: 1 };
+  }
+
+  if (parts[0] === 'studio' || parts[0] === '3d-studio' || parts[0] === 'tools' || parts[0] === 'islamic-tools') {
+    return { page: 'studio' };
+  }
   if (parts[0] === 'bookmarks') return { page: 'bookmarks' };
   if (parts[0] === 'offline') return { page: 'offline' };
 
@@ -234,6 +259,16 @@ export function routeToPath(route: Route): string {
       return `/eids/${encodeURIComponent(route.slug)}`;
     case 'tasbeeh':
       return '/tasbeeh';
+    case 'articles':
+      return '/articles';
+    case 'article-detail':
+      return `/articles/${encodeURIComponent(route.slug)}/${route.lang}`;
+    case 'youtube-ai':
+      return '/youtube-ai';
+    case 'cinema':
+      return `/cinema/${route.surahId}`;
+    case 'studio':
+      return '/studio';
     case 'bookmarks':
       return '/bookmarks';
     case 'offline':
