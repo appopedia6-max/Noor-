@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { AudioPlayerBar } from './components/AudioPlayerBar';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -31,7 +31,9 @@ import { HistoryDetailPage } from './pages/HistoryDetailPage';
 import { HistoryIndexPage } from './pages/HistoryIndexPage';
 import { HistoryKeyPage } from './pages/HistoryKeyPage';
 import { HomePage } from './pages/HomePage';
-import { Studio3DPage } from './pages/Studio3DPage';
+const Studio3DPage = lazy(() =>
+  import('./pages/Studio3DPage').then((m) => ({ default: m.Studio3DPage }))
+);
 import { KalmaDetailPage, KalmasIndexPage } from './pages/KalmasPage';
 import { LearnLessonPage, LearnQuranIndexPage } from './pages/LearnQuranPage';
 import { NameDetailPage, NamesIndexPage } from './pages/NamesPage';
@@ -54,8 +56,9 @@ const AppShell: React.FC = () => {
 
   useSEO(route);
 
+  const isStudio = route.page === 'studio';
   const isImmersiveChat =
-    route.page === 'youtube-ai' || route.page === 'studio' || (route.page === 'home' && chatActive);
+    route.page === 'youtube-ai' || isStudio || (route.page === 'home' && chatActive);
 
   const renderPage = () => {
     switch (route.page) {
@@ -146,7 +149,17 @@ const AppShell: React.FC = () => {
       case 'cinema':
         return <SurahCinemaPage surahId={route.surahId} />;
       case 'studio':
-        return <Studio3DPage />;
+        return (
+          <Suspense
+            fallback={
+              <div className="flex h-[100dvh] items-center justify-center bg-[#0B0F0E] text-sm text-[#9FC9BE]">
+                Opening 3D Studio…
+              </div>
+            }
+          >
+            <Studio3DPage />
+          </Suspense>
+        );
       case 'bookmarks':
         return <BookmarksPage />;
       case 'offline':
@@ -157,16 +170,16 @@ const AppShell: React.FC = () => {
   return (
     <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-[#FAF9F6] text-[#17211D] dark:bg-[#0D1311] dark:text-[#EAF0EC]">
       <SplashAnimation />
-      <Header onOpenMobileMenu={() => setMobileMenuOpen(true)} />
-      <OfflineBanner />
+      {!isStudio && <Header onOpenMobileMenu={() => setMobileMenuOpen(true)} />}
+      {!isStudio && <OfflineBanner />}
 
-      <div className={`flex-1 ${track ? 'pb-20' : ''}`}>
+      <div className={`flex-1 ${track && !isStudio ? 'pb-20' : ''}`}>
         {renderPage()}
       </div>
 
       {!isImmersiveChat && <Footer />}
-      <AudioPlayerBar />
-      <MobileBottomNav onOpenMore={() => setMobileMenuOpen(true)} />
+      {!isStudio && <AudioPlayerBar />}
+      {!isStudio && <MobileBottomNav onOpenMore={() => setMobileMenuOpen(true)} />}
       <MobileDrawer open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
       <SearchModal />
 

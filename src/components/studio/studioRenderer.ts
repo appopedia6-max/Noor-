@@ -479,6 +479,13 @@ function drawOrnamentVector(
   }
 }
 
+function easeOutElastic(x: number): number {
+  const c4 = (2 * Math.PI) / 3;
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  return Math.pow(2, -10 * x) * Math.sin((x * 10 - 0.75) * c4) + 1;
+}
+
 interface AnimTransform {
   alpha: number;
   tx: number;
@@ -486,8 +493,13 @@ interface AnimTransform {
   scaleX: number;
   scaleY: number;
   rotDeg: number;
+  skewX: number;
   typeProgress: number; // 0..1 for typewriter
   shimmerPhase: number; // -1..2
+  blurPx: number;
+  glowBoost: number;
+  wipe?: 'right' | 'left' | 'up' | 'down' | 'curtain';
+  wipeProgress: number; // 0..1
 }
 
 function computeLayerAnimation(
@@ -504,8 +516,12 @@ function computeLayerAnimation(
     scaleX: 1,
     scaleY: 1,
     rotDeg: 0,
+    skewX: 0,
     typeProgress: 1,
     shimmerPhase: -1,
+    blurPx: 0,
+    glowBoost: 0,
+    wipeProgress: 1,
   };
   if (!animate) return base;
 
@@ -519,49 +535,110 @@ function computeLayerAnimation(
     if (elapsed < 0) {
       base.alpha = 0;
       base.typeProgress = 0;
+      base.wipeProgress = 0;
     } else if (p < 1) {
       switch (entrance) {
         case 'fade':
           base.alpha = ep;
           break;
+        case 'rise-soft':
+          base.alpha = ep;
+          base.ty = (1 - ep) * (H * 0.05);
+          break;
         case 'fly-up':
           base.alpha = ep;
-          base.ty = (1 - ep) * (H * 0.14);
+          base.ty = (1 - ep) * (H * 0.16);
           break;
         case 'fly-down':
           base.alpha = ep;
-          base.ty = -(1 - ep) * (H * 0.14);
+          base.ty = -(1 - ep) * (H * 0.16);
           break;
         case 'fly-left':
           base.alpha = ep;
-          base.tx = (1 - ep) * (W * 0.18);
+          base.tx = (1 - ep) * (W * 0.22);
           break;
         case 'fly-right':
           base.alpha = ep;
+          base.tx = -(1 - ep) * (W * 0.22);
+          break;
+        case 'fly-tl':
+          base.alpha = ep;
           base.tx = -(1 - ep) * (W * 0.18);
+          base.ty = -(1 - ep) * (H * 0.14);
+          break;
+        case 'fly-tr':
+          base.alpha = ep;
+          base.tx = (1 - ep) * (W * 0.18);
+          base.ty = -(1 - ep) * (H * 0.14);
+          break;
+        case 'fly-bl':
+          base.alpha = ep;
+          base.tx = -(1 - ep) * (W * 0.18);
+          base.ty = (1 - ep) * (H * 0.14);
+          break;
+        case 'fly-br':
+          base.alpha = ep;
+          base.tx = (1 - ep) * (W * 0.18);
+          base.ty = (1 - ep) * (H * 0.14);
+          break;
+        case 'slide-rubber':
+          base.alpha = clamp01(p * 3);
+          base.tx = -(1 - easeOutElastic(p)) * (W * 0.22);
+          base.skewX = (1 - ep) * -0.35;
           break;
         case 'zoom-in':
           base.alpha = ep;
-          base.scaleX = 0.35 + 0.65 * ep;
-          base.scaleY = 0.35 + 0.65 * ep;
+          base.scaleX = 0.25 + 0.75 * ep;
+          base.scaleY = 0.25 + 0.75 * ep;
           break;
+        case 'zoom-out':
+          base.alpha = ep;
+          base.scaleX = 1.9 - 0.9 * ep;
+          base.scaleY = 1.9 - 0.9 * ep;
+          break;
+        case 'pop-snap': {
+          const s = p < 0.7 ? 0.2 + (p / 0.7) * 0.96 : 1.16 - ((p - 0.7) / 0.3) * 0.16;
+          base.alpha = clamp01(p * 4);
+          base.scaleX = s;
+          base.scaleY = s;
+          break;
+        }
         case 'bounce': {
           const b = easeOutBounce(p);
           base.alpha = clamp01(p * 3);
-          base.scaleX = 0.4 + 0.6 * b;
-          base.scaleY = 0.4 + 0.6 * b;
+          base.scaleX = 0.35 + 0.65 * b;
+          base.scaleY = 0.35 + 0.65 * b;
           break;
         }
         case 'drop': {
           const b = easeOutBounce(p);
           base.alpha = clamp01(p * 3);
-          base.ty = -(1 - b) * (H * 0.25);
+          base.ty = -(1 - b) * (H * 0.28);
+          break;
+        }
+        case 'elastic-scale': {
+          const el = easeOutElastic(p);
+          base.alpha = clamp01(p * 3);
+          base.scaleX = 0.2 + 0.8 * el;
+          base.scaleY = 0.2 + 0.8 * el;
           break;
         }
         case 'spin-3d':
           base.alpha = ep;
           base.scaleX = Math.cos((1 - ep) * Math.PI * 2);
           base.rotDeg = (1 - ep) * 18;
+          break;
+        case 'spin-in-left':
+          base.alpha = ep;
+          base.rotDeg = -(1 - ep) * 180;
+          base.scaleX = 0.4 + 0.6 * ep;
+          base.scaleY = 0.4 + 0.6 * ep;
+          break;
+        case 'spin-in-right':
+          base.alpha = ep;
+          base.rotDeg = (1 - ep) * 180;
+          base.scaleX = 0.4 + 0.6 * ep;
+          base.scaleY = 0.4 + 0.6 * ep;
           break;
         case 'flip-x':
           base.alpha = clamp01(p * 2);
@@ -571,34 +648,176 @@ function computeLayerAnimation(
           base.alpha = clamp01(p * 2);
           base.scaleX = Math.max(0.05, Math.abs(Math.cos((1 - ep) * Math.PI * 0.5)));
           break;
+        case 'flip-coin':
+          base.alpha = clamp01(p * 2.5);
+          base.scaleX = Math.max(0.08, Math.abs(Math.cos((1 - ep) * Math.PI * 3)));
+          base.ty = -(1 - ep) * 60;
+          break;
+        case 'tilt-in':
+          base.alpha = ep;
+          base.skewX = (1 - ep) * 0.55;
+          base.rotDeg = (1 - ep) * -14;
+          base.ty = (1 - ep) * 45;
+          break;
+        case 'swirl-in':
+          base.alpha = ep;
+          base.rotDeg = (1 - ep) * 360;
+          base.scaleX = 0.1 + 0.9 * ep;
+          base.scaleY = 0.1 + 0.9 * ep;
+          base.tx = Math.cos((1 - ep) * Math.PI * 2) * (1 - ep) * 120;
+          break;
+        case 'spiral-zoom':
+          base.alpha = ep;
+          base.rotDeg = (1 - ep) * -270;
+          base.scaleX = 2.2 - 1.2 * ep;
+          base.scaleY = 2.2 - 1.2 * ep;
+          break;
+        case 'blur-reveal':
+          base.alpha = ep;
+          base.blurPx = (1 - ep) * 20;
+          base.scaleX = 1.15 - 0.15 * ep;
+          base.scaleY = 1.15 - 0.15 * ep;
+          break;
+        case 'glitch-in':
+          base.alpha = p > 0.15 ? (Math.sin(p * 55) > -0.25 ? 1 : 0.45) : p * 3;
+          base.tx = (1 - ep) * Math.sin(p * 90) * 48;
+          base.skewX = (1 - ep) * Math.cos(p * 70) * 0.3;
+          break;
+        case 'flash-in':
+          base.alpha = Math.min(1, p * 2.2);
+          base.glowBoost = (1 - ep) * 46;
+          base.scaleX = 0.85 + 0.15 * ep;
+          base.scaleY = 0.85 + 0.15 * ep;
+          break;
         case 'typewriter':
           base.alpha = 1;
           base.typeProgress = p;
+          break;
+        case 'wipe-right':
+          base.alpha = 1;
+          base.wipe = 'right';
+          base.wipeProgress = ep;
+          break;
+        case 'wipe-left':
+          base.alpha = 1;
+          base.wipe = 'left';
+          base.wipeProgress = ep;
+          break;
+        case 'wipe-up':
+          base.alpha = 1;
+          base.wipe = 'up';
+          base.wipeProgress = ep;
+          break;
+        case 'wipe-down':
+          base.alpha = 1;
+          base.wipe = 'down';
+          base.wipeProgress = ep;
+          break;
+        case 'curtain-open':
+          base.alpha = 1;
+          base.wipe = 'curtain';
+          base.wipeProgress = ep;
           break;
       }
     }
   }
 
-  // Continuous emphasis effects
+  // Continuous emphasis effects (24 distinct motions)
   if (emphasis !== 'none' && (entrance === 'none' || elapsed >= 0)) {
     switch (emphasis) {
       case 'float':
-        base.ty += Math.sin(timeSec * 2.1) * 12;
+        base.ty += Math.sin(timeSec * 2.1) * 14;
+        break;
+      case 'float-wide':
+        base.tx += Math.cos(timeSec * 1.3) * 18;
+        base.ty += Math.sin(timeSec * 2.0) * 12;
+        break;
+      case 'hover-tilt':
+        base.ty += Math.sin(timeSec * 2.0) * 10;
+        base.rotDeg += Math.cos(timeSec * 1.6) * 2.5;
+        base.skewX += Math.sin(timeSec * 1.6) * 0.06;
         break;
       case 'pulse': {
-        const sc = 1 + Math.sin(timeSec * 3.1) * 0.045;
+        const sc = 1 + Math.sin(timeSec * 3.2) * 0.055;
         base.scaleX *= sc;
         base.scaleY *= sc;
         break;
       }
-      case 'swing':
-        base.rotDeg += Math.sin(timeSec * 2.4) * 3.8;
+      case 'heartbeat': {
+        const beat = Math.pow(Math.max(0, Math.sin(timeSec * 4.5)), 6);
+        const sc = 1 + beat * 0.14;
+        base.scaleX *= sc;
+        base.scaleY *= sc;
         break;
-      case 'spin-slow':
-        base.rotDeg += timeSec * 22;
+      }
+      case 'breathe': {
+        const sc = 1 + Math.sin(timeSec * 1.4) * 0.04;
+        base.scaleX *= sc;
+        base.scaleY *= sc;
+        base.alpha *= 0.88 + Math.sin(timeSec * 1.4) * 0.12;
+        break;
+      }
+      case 'swing':
+        base.rotDeg += Math.sin(timeSec * 2.4) * 4.5;
+        break;
+      case 'pendulum':
+        base.rotDeg += Math.sin(timeSec * 1.8) * 9;
+        base.tx += Math.sin(timeSec * 1.8) * 14;
+        break;
+      case 'wobble':
+        base.skewX += Math.sin(timeSec * 4.2) * 0.12;
+        base.tx += Math.sin(timeSec * 4.2) * 8;
+        break;
+      case 'shake-soft':
+        base.tx += Math.sin(timeSec * 24) * 3.5;
+        base.ty += Math.cos(timeSec * 20) * 2.2;
         break;
       case 'shimmer':
-        base.shimmerPhase = ((timeSec * 0.45) % 2) - 0.5;
+        base.shimmerPhase = ((timeSec * 0.5) % 2) - 0.5;
+        break;
+      case 'glow-pulse':
+        base.glowBoost += 14 + Math.sin(timeSec * 3.0) * 14;
+        break;
+      case 'spin-slow':
+        base.rotDeg += timeSec * 24;
+        break;
+      case 'spin-reverse':
+        base.rotDeg -= timeSec * 24;
+        break;
+      case 'orbit-sm':
+        base.tx += Math.cos(timeSec * 2.1) * 16;
+        base.ty += Math.sin(timeSec * 2.1) * 16;
+        break;
+      case 'figure8':
+        base.tx += Math.sin(timeSec * 1.7) * 24;
+        base.ty += Math.sin(timeSec * 3.4) * 11;
+        break;
+      case 'bounce-loop':
+        base.ty -= Math.abs(Math.sin(timeSec * 3.3)) * 22;
+        break;
+      case 'flash-blink':
+        base.alpha *= 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(timeSec * 5.0));
+        break;
+      case 'jello':
+        base.scaleX *= 1 + Math.sin(timeSec * 4.8) * 0.08;
+        base.scaleY *= 1 - Math.sin(timeSec * 4.8) * 0.08;
+        break;
+      case 'tilt-rock':
+        base.scaleX *= 0.88 + Math.abs(Math.cos(timeSec * 1.6)) * 0.12;
+        base.rotDeg += Math.sin(timeSec * 1.6) * 5;
+        break;
+      case 'flip-loop':
+        base.scaleX *= Math.cos(timeSec * 1.5);
+        break;
+      case 'zoom-breathe': {
+        const sc = 1 + Math.sin(timeSec * 1.2) * 0.11;
+        base.scaleX *= sc;
+        base.scaleY *= sc;
+        break;
+      }
+      case 'wave-glide':
+        base.ty += Math.sin(timeSec * 2.6 + layer.y * 5) * 14;
+        base.rotDeg += Math.sin(timeSec * 2.6 + layer.x * 4) * 3;
         break;
     }
   }
@@ -721,11 +940,32 @@ export function renderStudioScene(
     const cy = layer.y * H + anim.ty;
     ctx.translate(cx, cy);
     ctx.rotate(((layer.rotation + anim.rotDeg) * Math.PI) / 180);
-    if (layer.tiltX || layer.tiltY) {
-      ctx.transform(1, layer.tiltY || 0, layer.tiltX || 0, 1, 0, 0);
+    if (layer.tiltX || layer.tiltY || anim.skewX) {
+      ctx.transform(1, layer.tiltY || 0, (layer.tiltX || 0) + anim.skewX, 1, 0, 0);
     }
     ctx.scale(layer.scale * anim.scaleX, layer.scale * anim.scaleY);
     ctx.globalAlpha = clamp01(layer.opacity * anim.alpha);
+
+    if (anim.blurPx > 0.2) {
+      try {
+        ctx.filter = `blur(${anim.blurPx.toFixed(1)}px)`;
+      } catch {
+        // safe fallback on older WebKit
+      }
+    }
+
+    if (anim.wipe && anim.wipeProgress < 1) {
+      const wp = anim.wipeProgress;
+      const rw = W * 1.1;
+      const rh = H * 0.6;
+      ctx.beginPath();
+      if (anim.wipe === 'right') ctx.rect(-rw / 2, -rh / 2, rw * wp, rh);
+      else if (anim.wipe === 'left') ctx.rect(rw / 2 - rw * wp, -rh / 2, rw * wp, rh);
+      else if (anim.wipe === 'down') ctx.rect(-rw / 2, -rh / 2, rw, rh * wp);
+      else if (anim.wipe === 'up') ctx.rect(-rw / 2, rh / 2 - rh * wp, rw, rh * wp);
+      else ctx.rect(-(rw * wp) / 2, -rh / 2, rw * wp, rh);
+      ctx.clip();
+    }
 
     let boxW = 160;
     let boxH = 80;
@@ -832,10 +1072,11 @@ export function renderStudioScene(
       }
 
       // Glow aura on face
-      if ((layer.glowBlur || 0) > 0) {
+      const totalGlow = (layer.glowBlur || 0) + anim.glowBoost;
+      if (totalGlow > 0) {
         ctx.save();
         ctx.shadowColor = layer.glowColor || layer.color;
-        ctx.shadowBlur = layer.glowBlur || 0;
+        ctx.shadowBlur = totalGlow;
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 0;
         ctx.fillStyle = fillStyle;

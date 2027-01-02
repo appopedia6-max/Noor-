@@ -1160,7 +1160,18 @@ export const AnimatePanel: React.FC<PanelProps> = ({
   onReplay,
   onToast,
 }) => {
+  const [group, setGroup] = useState<'All' | 'Basic' | 'Slide' | '3D' | 'Reveal' | 'Dynamic'>('All');
+  const [search, setSearch] = useState('');
+  const [animMode, setAnimMode] = useState<'in' | 'loop'>('in');
   const layer = scene.layers.find((l) => l.id === selectedId) ?? null;
+
+  const q = search.trim().toLowerCase();
+  const filteredEntrances = ENTRANCE_ANIMATIONS.filter((a) => {
+    const matchGroup = group === 'All' || a.group === group;
+    const matchQuery = !q || a.label.toLowerCase().includes(q) || a.group.toLowerCase().includes(q);
+    return matchGroup && matchQuery;
+  });
+  const filteredLoops = EMPHASIS_ANIMATIONS.filter((a) => !q || a.label.toLowerCase().includes(q));
 
   const autoStagger = () => {
     onUpdateScene((prev) => ({
@@ -1174,44 +1185,188 @@ export const AnimatePanel: React.FC<PanelProps> = ({
       })),
     }));
     onReplay();
-    onToast('Sequential MS Word timing applied!');
+    onToast('Sequential timing applied to all layers!');
+  };
+
+  const applyToAll = () => {
+    if (!layer) return;
+    onUpdateScene((prev) => ({
+      ...prev,
+      layers: prev.layers.map((l) => ({
+        ...l,
+        animation: {
+          ...l.animation,
+          entrance: layer.animation.entrance,
+          emphasis: layer.animation.emphasis,
+          duration: layer.animation.duration,
+        },
+      })),
+    }));
+    onReplay();
+    onToast(`Applied "${layer.animation.entrance}" to all layers!`);
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex gap-2">
+    <div className="space-y-3">
+      <div className="flex flex-wrap gap-1.5">
         <button
           type="button"
           onClick={onReplay}
-          className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#1D6A5F] text-xs font-semibold text-white hover:bg-[#155249] cursor-pointer"
+          className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#1D6A5F] px-2.5 text-[11.5px] font-semibold text-white hover:bg-[#155249] cursor-pointer"
         >
           <Play className="h-3.5 w-3.5" />
-          <span>Preview Animation</span>
+          <span>Replay</span>
         </button>
         <button
           type="button"
           onClick={autoStagger}
-          className="h-9 rounded-lg border border-[#D4DFD8] px-2.5 text-xs font-medium text-[#17211D] hover:bg-[#EEF2EF] cursor-pointer dark:border-[#283832] dark:text-[#EAF0EC]"
+          className="h-8 rounded-lg border border-[#2C3B36] bg-[#192320] px-2.5 text-[11px] font-medium text-[#E4ECE8] hover:bg-[#22302B] cursor-pointer"
         >
-          Auto Sequence
+          Sequence
+        </button>
+        {layer && (
+          <button
+            type="button"
+            onClick={applyToAll}
+            className="h-8 rounded-lg border border-[#9A7D43]/60 bg-[#272013] px-2.5 text-[11px] font-medium text-[#E8C97E] hover:bg-[#332917] cursor-pointer"
+          >
+            All Layers
+          </button>
+        )}
+      </div>
+
+      {/* Mode Tabs: In (36) vs Loop (24) = 60 Real Animations */}
+      <div className="flex rounded-lg bg-[#18221E] p-0.5 text-[11.5px]">
+        <button
+          type="button"
+          onClick={() => setAnimMode('in')}
+          className={`flex-1 rounded-md py-1.5 font-semibold cursor-pointer ${
+            animMode === 'in' ? 'bg-[#263630] text-[#F0F5F2]' : 'text-[#8FA099]'
+          }`}
+        >
+          In ({ENTRANCE_ANIMATIONS.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setAnimMode('loop')}
+          className={`flex-1 rounded-md py-1.5 font-semibold cursor-pointer ${
+            animMode === 'loop' ? 'bg-[#263630] text-[#F0F5F2]' : 'text-[#8FA099]'
+          }`}
+        >
+          Loop ({EMPHASIS_ANIMATIONS.length})
         </button>
       </div>
 
-      {/* Scene-level MS Word/PowerPoint Effects */}
-      <div className="space-y-2.5 rounded-xl border border-[#DCE4DE] bg-[#FAF9F6] p-3 dark:border-[#24322D] dark:bg-[#16201D]">
-        <p className="text-xs font-semibold text-[#17211D] dark:text-[#EAF0EC]">
-          Scene Motion &amp; Particles
+      <input
+        type="text"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        placeholder="Search 60 animations (flip, bounce, wipe…)"
+        className="h-8 w-full rounded-lg border border-[#26352F] bg-[#16201D] px-2.5 text-xs text-[#EAF0EC] placeholder:text-[#6E8079] focus:border-[#1D6A5F] focus:outline-none"
+      />
+
+      {!layer ? (
+        <p className="rounded-xl border border-dashed border-[#2C3E37] p-4 text-center text-xs text-[#8FA099]">
+          Tap any text or ornament on the screen (or timeline bar) to animate it with 60 effects.
         </p>
+      ) : (
+        <div className="space-y-3">
+          {animMode === 'in' ? (
+            <>
+              <div className="flex gap-1 overflow-x-auto pb-0.5">
+                {(['All', 'Basic', 'Slide', '3D', 'Reveal', 'Dynamic'] as const).map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    onClick={() => setGroup(g)}
+                    className={`shrink-0 rounded-md px-2 py-1 text-[10.5px] font-medium cursor-pointer ${
+                      group === g
+                        ? 'bg-[#1D6A5F] text-white'
+                        : 'bg-[#18221E] text-[#98A9A2] hover:bg-[#22302B]'
+                    }`}
+                  >
+                    {g}
+                  </button>
+                ))}
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                {filteredEntrances.map((a) => (
+                  <button
+                    key={a.id}
+                    type="button"
+                    onClick={() => {
+                      onUpdateLayer(layer.id, { animation: { ...layer.animation, entrance: a.id } });
+                      onReplay();
+                    }}
+                    className={`rounded-lg border px-1.5 py-2 text-[10.5px] font-medium cursor-pointer truncate transition-colors ${
+                      layer.animation.entrance === a.id
+                        ? 'border-[#55C6B1] bg-[#1D6A5F] text-white'
+                        : 'border-[#25342E] bg-[#151F1C] text-[#CBD6D1] hover:border-[#1D6A5F]'
+                    }`}
+                  >
+                    {a.label}
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : (
+            <div className="grid grid-cols-3 gap-1.5">
+              {filteredLoops.map((a) => (
+                <button
+                  key={a.id}
+                  type="button"
+                  onClick={() => {
+                    onUpdateLayer(layer.id, { animation: { ...layer.animation, emphasis: a.id } });
+                    onReplay();
+                  }}
+                  className={`rounded-lg border px-1.5 py-2 text-[10.5px] font-medium cursor-pointer truncate transition-colors ${
+                    layer.animation.emphasis === a.id
+                      ? 'border-[#E8C97E] bg-[#9A7D43] text-white'
+                      : 'border-[#25342E] bg-[#151F1C] text-[#CBD6D1] hover:border-[#9A7D43]'
+                  }`}
+                >
+                  {a.label}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div className="space-y-2 border-t border-[#1F2C27] pt-2.5">
+            <RangeRow
+              label="Speed / Duration"
+              value={layer.animation.duration}
+              min={0.3}
+              max={2.8}
+              step={0.1}
+              suffix="s"
+              onChange={(v) => onUpdateLayer(layer.id, { animation: { ...layer.animation, duration: v } })}
+            />
+            <RangeRow
+              label="Start Delay"
+              value={layer.animation.delay}
+              min={0}
+              max={4}
+              step={0.1}
+              suffix="s"
+              onChange={(v) => onUpdateLayer(layer.id, { animation: { ...layer.animation, delay: v } })}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Scene-level particles & camera motion */}
+      <div className="space-y-2 border-t border-[#1F2C27] pt-3">
+        <p className="text-[11px] font-semibold text-[#CBD6D1]">Particles &amp; Background Motion</p>
         <div className="flex flex-wrap gap-1.5">
           {(['none', 'gold-dust', 'noor-orbs', 'starlight', 'bokeh'] as ParticleStyle[]).map((pt) => (
             <button
               key={pt}
               type="button"
               onClick={() => onUpdateScene((p) => ({ ...p, particles: pt }))}
-              className={`rounded-md border px-2 py-1 text-[10.5px] font-medium capitalize cursor-pointer ${
+              className={`rounded-md border px-2 py-1 text-[10px] font-medium capitalize cursor-pointer ${
                 scene.particles === pt
                   ? 'border-[#1D6A5F] bg-[#1D6A5F] text-white'
-                  : 'border-[#DCE4DE] text-[#52625B] dark:border-[#26352F] dark:text-[#9AA9A2]'
+                  : 'border-[#26352F] bg-[#151F1C] text-[#9AA9A2]'
               }`}
             >
               {pt.replace('-', ' ')}
@@ -1226,10 +1381,10 @@ export const AnimatePanel: React.FC<PanelProps> = ({
               onClick={() =>
                 onUpdateScene((p) => ({ ...p, background: { ...p.background, motion: bm } }))
               }
-              className={`rounded-md border px-2 py-1 text-[10.5px] font-medium capitalize cursor-pointer ${
+              className={`rounded-md border px-2 py-1 text-[10px] font-medium capitalize cursor-pointer ${
                 scene.background.motion === bm
                   ? 'border-[#9A7D43] bg-[#9A7D43] text-white'
-                  : 'border-[#DCE4DE] text-[#52625B] dark:border-[#26352F] dark:text-[#9AA9A2]'
+                  : 'border-[#26352F] bg-[#151F1C] text-[#9AA9A2]'
               }`}
             >
               BG: {bm.replace('-', ' ')}
@@ -1237,7 +1392,7 @@ export const AnimatePanel: React.FC<PanelProps> = ({
           ))}
         </div>
         <RangeRow
-          label="Video Length"
+          label="Total Video Length"
           value={scene.duration}
           min={3}
           max={8}
@@ -1246,87 +1401,6 @@ export const AnimatePanel: React.FC<PanelProps> = ({
           onChange={(v) => onUpdateScene((p) => ({ ...p, duration: v }))}
         />
       </div>
-
-      {!layer ? (
-        <p className="rounded-xl border border-dashed border-[#D4DFD8] p-4 text-center text-xs text-[#64746D] dark:border-[#26352F]">
-          Select any text or ornament layer to choose its MS Word-style Entrance &amp; Emphasis animation.
-        </p>
-      ) : (
-        <div className="space-y-3">
-          <p className="text-xs font-semibold text-[#9A7D43] dark:text-[#E8C97E]">
-            Animating: {layer.name}
-          </p>
-
-          <div>
-            <p className="mb-1.5 text-[11.5px] font-medium text-[#46564F] dark:text-[#B5C4BE]">
-              Entrance Effect (MS Word / PPT)
-            </p>
-            <div className="grid grid-cols-3 gap-1.5">
-              {ENTRANCE_ANIMATIONS.map((a) => (
-                <button
-                  key={a.id}
-                  type="button"
-                  onClick={() => {
-                    onUpdateLayer(layer.id, { animation: { ...layer.animation, entrance: a.id } });
-                    onReplay();
-                  }}
-                  className={`rounded-md border px-1.5 py-1.5 text-[10.5px] font-medium cursor-pointer truncate ${
-                    layer.animation.entrance === a.id
-                      ? 'border-[#1D6A5F] bg-[#1D6A5F] text-white'
-                      : 'border-[#DCE4DE] text-[#46564F] hover:bg-[#EEF2EF] dark:border-[#26352F] dark:text-[#B5C4BE]'
-                  }`}
-                >
-                  {a.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <p className="mb-1.5 text-[11.5px] font-medium text-[#46564F] dark:text-[#B5C4BE]">
-              Emphasis Loop Effect
-            </p>
-            <div className="grid grid-cols-3 gap-1.5">
-              {EMPHASIS_ANIMATIONS.map((a) => (
-                <button
-                  key={a.id}
-                  type="button"
-                  onClick={() => {
-                    onUpdateLayer(layer.id, { animation: { ...layer.animation, emphasis: a.id } });
-                    onReplay();
-                  }}
-                  className={`rounded-md border px-1.5 py-1.5 text-[10.5px] font-medium cursor-pointer ${
-                    layer.animation.emphasis === a.id
-                      ? 'border-[#9A7D43] bg-[#9A7D43] text-white'
-                      : 'border-[#DCE4DE] text-[#46564F] hover:bg-[#EEF2EF] dark:border-[#26352F] dark:text-[#B5C4BE]'
-                  }`}
-                >
-                  {a.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <RangeRow
-            label="Duration"
-            value={layer.animation.duration}
-            min={0.3}
-            max={2.8}
-            step={0.1}
-            suffix="s"
-            onChange={(v) => onUpdateLayer(layer.id, { animation: { ...layer.animation, duration: v } })}
-          />
-          <RangeRow
-            label="Delay Start"
-            value={layer.animation.delay}
-            min={0}
-            max={4}
-            step={0.1}
-            suffix="s"
-            onChange={(v) => onUpdateLayer(layer.id, { animation: { ...layer.animation, delay: v } })}
-          />
-        </div>
-      )}
     </div>
   );
 };
